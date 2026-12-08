@@ -1,28 +1,28 @@
 #!/usr/bin/env python3
-"""Day 11 Vast.ai: Full DPO training run to produce odia-v3.
+"""Day 11 Vast.ai: Full DPO training run to produce odia-v4.
 
 Run on RTX 4090 (24GB VRAM), Ubuntu 22.04, AFTER smoke_test_dpo.py --mode forward passes.
 
 Training flow:
   1. Load base model: unsloth/Meta-Llama-3.1-8B-Instruct-bnb-4bit
-  2. Load odia-v2 LoRA adapters from SynTechRev/odia-v2 (if HF_TOKEN set)
+  2. Load odia-v3 LoRA adapters from SynTechRev/odia-v3-dpo (if HF_TOKEN set)
   3. Apply LoRA for DPO fine-tuning
-  4. Train 1 epoch on data/preferences_v1.jsonl (5 pairs)
+  4. Train 5 epochs on data/preferences_v4.jsonl (70 pairs, 5 categories, hybrid RAG)
   5. Report Watch 1 (loss), Watch 2 (VRAM), Watch 3 (reward margin)
   6. Merge adapters to full model
   7. Convert merged model to GGUF q4_k_m
-  8. Push GGUF to HuggingFace SynTechRev/odia-v3-dpo (requires HF_TOKEN)
+  8. Push GGUF to HuggingFace SynTechRev/odia-v4-dpo (requires HF_TOKEN)
 
 Usage (on Vast.ai instance):
   HF_TOKEN=hf_... python train_dpo.py
-  HF_TOKEN=hf_... python train_dpo.py --config config/dpo_config_v1.yaml
+  HF_TOKEN=hf_... python train_dpo.py --config config/dpo_config_v4.yaml
   HF_TOKEN=hf_... python train_dpo.py --skip-push  # train + GGUF, no HF upload
   HF_TOKEN=hf_... python train_dpo.py --skip-gguf  # adapters only
 
 Post-training on local machine:
   - Download GGUF from HuggingFace browser UI (faster than rsync from instance)
-  - ollama create odia-v3 -f models/Modelfile.v3
-  - python -I scripts/raia_severity_critical_gate.py --model odia-v3
+  - ollama create odia-v4 -f models/Modelfile.v4
+  - python -I scripts/raia_severity_critical_gate.py --model odia-v4
 """
 
 import argparse
@@ -67,34 +67,36 @@ def _load_model_and_tokenizer(cfg: dict, hf_token: str | None):
         token=hf_token,
     )
 
-    # Load odia-v2 adapters on top of base if available.
-    # This DPO run starts from odia-v2 weights, not the raw base model,
-    # so the preference signal builds on the SFT capability foundation.
-    odia_v2_repo = "SynTechRev/odia-v2"
-    if hf_token:
+    # Load prior-version adapters on top of base if available and configured.
+    # This DPO run starts from odia-v3 weights, not the raw base model,
+    # so the preference signal builds on the existing audit-grounded foundation.
+    adapter_repo = cfg["model"].get("adapter_path")
+    if hf_token and adapter_repo:
         try:
-            print(f"[{_ts()}] Loading odia-v2 adapters from {odia_v2_repo}...")
+            print(f"[{_ts()}] Loading prior adapters from {adapter_repo}...")
             from peft import PeftModel
 
             model = PeftModel.from_pretrained(
                 model,
-                odia_v2_repo,
+                adapter_repo,
                 token=hf_token,
                 is_trainable=False,
             )
             model = model.merge_and_unload()
             print(
-                f"[{_ts()}] odia-v2 adapters merged into base -- DPO starts from odia-v2"
+                f"[{_ts()}] {adapter_repo} adapters merged into base -- DPO starts from prior version"
             )
         except Exception as exc:
             print(
-                f"[{_ts()}] WARNING: could not load odia-v2 adapters ({exc}). "
+                f"[{_ts()}] WARNING: could not load adapters from {adapter_repo} ({exc}). "
                 "DPO will start from base model only."
             )
-    else:
+    elif not hf_token:
         print(
-            f"[{_ts()}] HF_TOKEN not set -- skipping odia-v2 adapter load (base model only)"
+            f"[{_ts()}] HF_TOKEN not set -- skipping prior adapter load (base model only)"
         )
+    else:
+        print(f"[{_ts()}] No adapter_path in config -- starting from base model only")
 
     lora_cfg = cfg["lora"]
     model = FastLanguageModel.get_peft_model(
@@ -213,7 +215,7 @@ def _export_gguf(model, tokenizer, output_dir: Path) -> Path:
         f"[{_ts()}] Exporting Q4_K_M GGUF via unsloth (fp16 download + adapter merge + convert)..."
     )
     model.save_pretrained_gguf(
-        str(gguf_dir / "odia-v3"), tokenizer, quantization_method="q4_k_m"
+        str(gguf_dir / "odia-v4"), tokenizer, quantization_method="q4_k_m"
     )
     # unsloth appends the quant suffix: odia-v3-Q4_K_M.gguf
     candidates = list(gguf_dir.rglob("*.gguf"))
@@ -247,30 +249,30 @@ def _push_to_hub(gguf_path: Path, repo_id: str, hf_token: str) -> None:
     print("After download, register in Ollama:")
     print("  Copy models/Modelfile and update FROM line:")
     print(f"    FROM D:\\ODIA\\models\\{gguf_path.name}")
-    print("  ollama create odia-v3 -f models/Modelfile.v3")
+    print("  ollama create odia-v4 -f models/Modelfile.v4")
     print()
     print("Then run the gate locally:")
-    print("  python -I scripts/raia_severity_critical_gate.py --model odia-v3")
+    print("  python -I scripts/raia_severity_critical_gate.py --model odia-v4")
 
 
 def main() -> int:
     parser = argparse.ArgumentParser(
-        description="Day 11 Vast.ai: DPO training for odia-v3"
+        description="Day 11 Vast.ai: DPO training for odia-v4"
     )
     parser.add_argument(
         "--config",
         type=Path,
-        default=Path("config/dpo_config_v1.yaml"),
+        default=Path("config/dpo_config_v4.yaml"),
     )
     parser.add_argument(
         "--data",
         type=Path,
-        default=Path("data/preferences_v1.jsonl"),
+        default=Path("data/preferences_v4.jsonl"),
     )
     parser.add_argument(
         "--output-dir",
         type=Path,
-        default=Path("models/odia-v3-dpo-lora"),
+        default=Path("models/odia-v4-dpo-lora"),
     )
     parser.add_argument(
         "--skip-gguf",
@@ -310,7 +312,7 @@ def main() -> int:
         cfg["dpo"]["beta"] = args.beta
         print(f"[{_ts()}] Beta override: {args.beta}")
 
-    print(f"[{_ts()}] === Day 11 odia-v3 DPO Training ===")
+    print(f"[{_ts()}] === Day 11 odia-v4 DPO Training ===")
     print(f"[{_ts()}] Config: {args.config}")
     print(f"[{_ts()}] Data: {args.data}")
     print(f"[{_ts()}] Output: {args.output_dir}")
@@ -379,7 +381,7 @@ def main() -> int:
         print("Download with rsync:")
         print(f"  rsync -avz --progress root@<INSTANCE_IP>:{gguf_path} D:/ODIA/models/")
 
-    print(f"\n[{_ts()}] odia-v3 training COMPLETE")
+    print(f"\n[{_ts()}] odia-v4 training COMPLETE")
     return 0
 
 

@@ -139,6 +139,26 @@ def _check_alpr_gaps(
                 statute=alpr_priv.citation,
             )
         )
+    pc13663 = STATUTE_BY_KEY["pc_13663"]
+    if pc13663.key not in statutes:
+        findings.append(
+            _build_finding(
+                "surveillance:alpr-without-pc13663-reporting",
+                (
+                    "ALPR deployment without Cal. Pen. Code § 13663 "
+                    "law enforcement policy and DOJ annual-report citation"
+                ),
+                "high",
+                statute=pc13663.citation,
+                detail=(
+                    "Cal. Pen. Code § 13663 requires law enforcement agencies that operate "
+                    "ALPR systems to adopt a written policy, make it publicly available, "
+                    "and submit annual use reports to the California Attorney General. "
+                    "Absence of this citation indicates the agency's PC 13663 compliance "
+                    "obligations were not evaluated."
+                ),
+            )
+        )
     return findings
 
 

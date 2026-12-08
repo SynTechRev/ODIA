@@ -1,0 +1,89 @@
+# DPO training configuration for odia-v4
+# Based on odia-v3 DPO config (dpo_config_v1.yaml) with critical corrections from Day 11.
+#
+# Key differences from v3:
+#   base_model: odia-v3 (not odia-v2)
+#   train_file: data/preferences_v4.jsonl (60-80 hybrid-retrieved pairs, 5 categories)
+#   epochs: 5 with 60-80 pairs = ~300-400 gradient steps (substantial coverage)
+#   gradient_accumulation: 1 (DO NOT change -- Day 11 lesson #4)
+#   output_dir: models/odia-v4-dpo-lora
+#   hub_model_id: SynTechRev/odia-v4-dpo
+#
+# Day 11 critical lessons carried forward (do not deviate):
+#   1. torch 2.15.0+cu132: pip uninstall torchvision -y; reinstall --pre --nightly cu132
+#   2. pip install unsloth_zoo (separate from unsloth)
+#   3. DPOTrainer: use processing_class= not tokenizer=
+#   4. gradient_accumulation=1 (not 4); each pair = 1 step
+#   5. GGUF export: DO NOT call merge_and_unload() before save_pretrained_gguf()
+#   6. GGUF export: FastLanguageModel.from_pretrained(adapter_path), not PeftModel
+#   7. GGUF output at gguf_out/.../Meta-Llama-3.1-8B-Instruct.Q4_K_M.gguf
+#   8. Disk: need ~13GB headroom for fp16 download; pre-clean checkpoint dirs
+
+model:
+  base_model: odia-v3
+  hf_base: unsloth/Meta-Llama-3.1-8B-Instruct-bnb-4bit
+  adapter_path: SynTechRev/odia-v3-dpo
+  quantization: q4_k_m
+  max_seq_length: 2048
+
+dpo:
+  beta: 0.05
+  loss_type: sigmoid
+  label_smoothing: 0.0
+
+training:
+  epochs: 5
+  per_device_train_batch_size: 1
+  gradient_accumulation_steps: 1
+  learning_rate: 5.0e-7
+  lr_scheduler_type: cosine
+  warmup_ratio: 0.05
+  weight_decay: 0.0
+  max_grad_norm: 1.0
+  fp16: false
+  bf16: true
+  optim: adamw_8bit
+  logging_steps: 1
+  save_steps: 100
+  seed: 42
+
+memory:
+  reference_model_offload: false
+  max_memory_mb: 20000
+
+data:
+  train_file: data/preferences_v4.jsonl
+  format: prompt_chosen_rejected
+  max_pairs: null
+
+output:
+  output_dir: models/odia-v4-dpo-lora
+  save_merged: false
+  hub_model_id: SynTechRev/odia-v4-dpo
+
+lora:
+  r: 16
+  lora_alpha: 32
+  lora_dropout: 0.05
+  target_modules:
+    - q_proj
+    - k_proj
+    - v_proj
+    - o_proj
+    - gate_proj
+    - up_proj
+    - down_proj
+  bias: none
+
+# Target gate (B-14-equivalent post-training):
+#   iteration_efficiency >= 0.40 (mean_iters <= 1.80; currently 2.20 on odia-v3)
+#   verify_pass_rate >= 0.80 (5/5 queries)
+#   citation_density >= 0.80
+#   citation_precision >= 0.80
+#
+# Root cause of odia-v3 iteration_efficiency=0.267:
+#   Only 5 DPO pairs, all severity_critical.
+#   q020 (instrument_type) + q100 (combined) regressed because citation grounding
+#   generalized poorly beyond trained category.
+#   ALL odia-v3 pairs used tfidf context; production runs hybrid -- distribution mismatch.
+#   odia-v4 fixes: 60-80 pairs covering all 5 categories, all hybrid-retrieved context.

@@ -8,8 +8,9 @@ api_base: "http://localhost:11434"
 
 # Model Configuration
 models:
-  default: "odia-v3"
+  default: "odia-v4"
   alternatives:
+    - "odia-v3"
     - "odia-v2"
     - "odia-v1"
     - "llama3.1:8b"

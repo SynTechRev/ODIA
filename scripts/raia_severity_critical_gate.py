@@ -323,7 +323,9 @@ def main() -> int:
 
     if gate_passed and not args.baseline:
         print()
-        print("GATE PASSED: odia-v3 is authorized for /api/v1/raia/analyze promotion.")
+        print(
+            f"GATE PASSED: {args.model} is authorized for /api/v1/raia/analyze promotion."
+        )
     elif not gate_passed and args.baseline:
         print()
         print(
