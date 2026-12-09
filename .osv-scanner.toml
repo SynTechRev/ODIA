@@ -1,0 +1,7 @@
+[[IgnoredVulns]]
+id = "GHSA-7pqw-9j4j-h8q3"
+reason = "extract-zip vulnerability with no upstream fix available; build-only dev dependency"
+
+[[IgnoredVulns]]
+id = "GHSA-jmr9-qjv8-65gv"
+reason = "extract-zip vulnerability with no upstream fix available; build-only dev dependency"

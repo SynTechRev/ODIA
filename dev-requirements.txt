@@ -7,3 +7,4 @@ pre-commit==3.8.0
 jsonschema>=4.20.0
 virtualenv>=21.14.13
 filelock>=4.2.1
+pygments>=2.20.0
