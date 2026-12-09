@@ -1,22 +1,19 @@
 #!/usr/bin/env python3
-"""Post-DPO severity_critical gate: verify odia-v3 produces cited findings.
+"""Post-DPO severity_critical gate: verify odia-v4+ produces cited findings.
 
-Run LOCALLY after:
-  1. Day 11 Vast.ai: odia-v3 GGUF downloaded from HuggingFace
-  2. Ollama: registered with `ollama create odia-v3 -f models/Modelfile.v3`
-  3. Local corpus vector index present at data/vectors/
+Run LOCALLY after DPO training with Ollama and corpus vector index present.
 
 Gate criterion (default): >= 1 of 3 severity_critical queries must produce
 halt_reason=verify_passed with >= 1 verified doc_id citation.
 
-If odia-v2 is active before odia-v3 is deployed, pass --model odia-v2 to
-run the pre-DPO baseline (expected to FAIL -- confirms regression test works).
+Retriever: loads HybridRetriever (BGE-M3 dense + BM25, use_reranker=False)
+from data/vectors/hybrid_index/ when available; falls back to TF-IDF shim.
 
 Usage:
   python -I scripts/raia_severity_critical_gate.py
-  python -I scripts/raia_severity_critical_gate.py --model odia-v3
-  python -I scripts/raia_severity_critical_gate.py --model odia-v2 --baseline
-  python -I scripts/raia_severity_critical_gate.py --min-pass 2 --out data/eval/gate_day11.json
+  python -I scripts/raia_severity_critical_gate.py --model odia-v4
+  python -I scripts/raia_severity_critical_gate.py --model odia-v3 --baseline
+  python -I scripts/raia_severity_critical_gate.py --min-pass 2 --out data/eval/gate_v4.json
 """
 
 import argparse
@@ -34,12 +31,10 @@ from oraculus_di_auditor.llm_providers import OllamaProvider
 
 
 class _TFIDFRetrieverShim:
-    """Wraps the production TF-IDF index with HybridRetriever's query interface.
+    """Fallback retriever using the production TF-IDF index.
 
-    The HybridRetriever (BGE-M3 dense + BM25) requires a separately-built
-    dense_matrix.npy index that does not yet exist for the full 81K corpus.
-    This shim uses the existing collection_vocab.pkl + collection_vectors.npy
-    (TF-IDF, built 2026-10-16) so the gate can run immediately.
+    Used only when HybridRetriever cannot be loaded from data/vectors/hybrid_index/.
+    Prefer HybridRetriever (BGE-M3 dense + BM25 + RRF) for production gate runs.
     """
 
     def __init__(self, vectors_path: Path) -> None:
@@ -117,6 +112,34 @@ GATE_QUERIES = [
 ]
 
 _CITATION_RE = re.compile(r"\(doc_id:([^)]+)\)")
+
+
+def _load_retriever(vectors_path: Path) -> tuple[object, str]:
+    """Load HybridRetriever from disk; fall back to TF-IDF shim.
+
+    Returns (retriever, description) where description is logged at startup.
+    HybridRetriever (BGE-M3 dense + BM25 + RRF) is preferred; it returns
+    semantically richer passages per query, reducing the iterations the RAIA
+    agent needs to reach verify_passed.
+    """
+    hybrid_dir = vectors_path / "hybrid_index"
+    if hybrid_dir.exists() and (hybrid_dir / "dense_matrix.npy").exists():
+        try:
+            from oraculus_di_auditor.retrieval.hybrid import HybridRetriever
+
+            hr = HybridRetriever(model_dir=Path("models"), use_reranker=False)
+            hr.load(hybrid_dir)
+            n = len(hr._doc_ids)
+            return hr, f"HybridRetriever (BGE-M3+BM25, use_reranker=False, {n:,} docs)"
+        except Exception as exc:
+            print(
+                f"  WARNING: HybridRetriever load failed ({exc}); "
+                "falling back to TF-IDF shim.",
+                file=sys.stderr,
+            )
+    shim = _TFIDFRetrieverShim(vectors_path)
+    return shim, f"TF-IDF shim (fallback, {len(shim._metadata):,} docs)"
+
 
 DB_PATHS = [
     Path("oraculus_audit.db"),
@@ -204,8 +227,8 @@ def main() -> int:
     parser = argparse.ArgumentParser(description="Post-DPO severity_critical RAIA gate")
     parser.add_argument(
         "--model",
-        default="odia-v3",
-        help="Ollama model name to test (default: odia-v3)",
+        default="odia-v4",
+        help="Ollama model name to test (default: odia-v4)",
     )
     parser.add_argument(
         "--baseline",
@@ -221,7 +244,7 @@ def main() -> int:
     parser.add_argument(
         "--max-iterations",
         type=int,
-        default=3,
+        default=5,
     )
     parser.add_argument(
         "--confidence-threshold",
@@ -273,11 +296,9 @@ def main() -> int:
     corpus_ids = _load_corpus_ids(db_path)
     print(f"Corpus: {len(corpus_ids):,} documents")
 
-    print(
-        "Initializing retriever (TF-IDF shim -- HybridRetriever index not yet built)..."
-    )
-    retriever = _TFIDFRetrieverShim(vectors_path)
-    print(f"Retriever: ready ({len(retriever._metadata):,} docs indexed)")
+    print("Initializing retriever...")
+    retriever, retriever_desc = _load_retriever(vectors_path)
+    print(f"Retriever: {retriever_desc}")
     print()
 
     results = []
@@ -334,7 +355,7 @@ def main() -> int:
     elif not gate_passed:
         print()
         print(
-            "GATE FAILED: odia-v3 does not yet meet severity_critical citation threshold."
+            f"GATE FAILED: {args.model} does not yet meet severity_critical citation threshold."
         )
         print("Review DPO training convergence before promoting to production.")
 

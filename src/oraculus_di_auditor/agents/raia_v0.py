@@ -420,7 +420,7 @@ def run_raia(
     retriever: HybridRetriever,
     provider: BaseLLMProvider,
     corpus_ids: set[str],
-    max_iterations: int = 3,
+    max_iterations: int = 5,
     confidence_threshold: float = 0.75,
 ) -> RAIAState:
     """Run a single query through the R.A.I.A. graph. Returns final state."""
