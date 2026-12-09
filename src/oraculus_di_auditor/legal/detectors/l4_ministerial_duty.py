@@ -232,12 +232,16 @@ class L4MinisterialDuty:
                     statutes_applied=[
                         "Cal. Gov. § 815.6",
                         "Cal. Veh. Code § 2413",
+                        "Cal. Pen. Code § 13663",
                     ],
                     legal_conclusion=(
                         "Automated License Plate Reader (ALPR) use documented without "
                         "reference to a required ALPR policy. Cal. Veh. Code § 2413 "
                         "creates a mandatory duty to adopt and make available an ALPR "
-                        "policy before operating ALPR systems. Implicates § 815.6."
+                        "policy before operating ALPR systems. Cal. Pen. Code § 13663 "
+                        "independently requires law enforcement agencies to adopt an ALPR "
+                        "policy and submit annual use reports to the California DOJ. "
+                        "Implicates Gov. Code § 815.6."
                     ),
                     confidence=0.80,
                     source_finding_id=source_id,

@@ -294,6 +294,17 @@ STATUTE_CATALOGUE: tuple[StatuteSignature, ...] = (
         ),
     ),
     StatuteSignature(
+        key="pc_13663",
+        citation="Cal. Pen. Code § 13663",
+        short_name="ALPR LE Policy and Reporting",
+        patterns=(
+            r"\bpenal\s+code\s+(?:§\s*)?13663\b",
+            r"\bpc\s+13663\b",
+            r"\b13663\b",
+        ),
+        triggers_when_missing=("alpr",),
+    ),
+    StatuteSignature(
         key="alpr_privacy",
         citation="California Civil Code §§ 1798.90.5–1798.90.55",
         short_name="ALPR Privacy Act",

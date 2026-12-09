@@ -1,16 +1,25 @@
-"""Day 7: Neurosymbolic Integration -- L-1 through L-10 as callable LangGraph tools.
+"""Neurosymbolic Integration -- L-1 through L-13 as callable LangGraph tools.
 
-Each detector is exposed as a @tool-decorated function for use with LangGraph ToolNode.
-A DetectorRegistry holds singleton instances of all 10 detectors for batch use.
-legal_scan_node runs all detectors on retrieved passages and adds legal_findings to state.
+L-1 through L-10 (class-based, DocContext interface) are exposed as @tool-decorated
+functions for LangGraph ToolNode.  DetectorRegistry holds singleton instances for
+batch use.
 
-Tool calling pattern (B-7 checkpoint):
+L-11 through L-13 (pure-function, Schwartz Monell family) are exposed as @tool-decorated
+functions via SchwartzDetectorRegistry.  They accept plain dict input (not DocContext)
+and return list[dict] directly.  Kept in a parallel registry to preserve the two
+distinct interface contracts.
+
+Tool calling pattern:
   Each tool accepts doc_context_json: str (JSON-encoded DocContext fields).
   Each tool returns findings_json: str (JSON array of anomaly dicts).
-  DETECTOR_TOOLS list is the complete set for ToolNode registration.
-  legal_scan_node(state, resolver=None) -> dict is the RAIA graph integration point.
+  DETECTOR_TOOLS list (13 entries after B-16 clearance) is the complete set for
+  ToolNode registration.
+  legal_scan_node(state, resolver=None) -> dict runs both registries and merges
+  findings into state["legal_findings"].
+  schwartz_scan_node(state) -> dict runs the Schwartz family only, writing
+  state["schwartz_findings"].
 
-Graph wiring (deferred to Day 9 after B-7 sign-off):
+Graph wiring:
   builder.add_node("legal_scan", lambda s: legal_scan_node(s))
   builder.add_edge("cross_reference", "legal_scan")
   builder.add_edge("legal_scan", "deepen")
@@ -25,6 +34,11 @@ from datetime import date
 from typing import Any
 
 from langchain_core.tools import tool
+from odia_legal.detectors.l11_cpra_refusal_pattern import detect as _l11_detect
+from odia_legal.detectors.l12_litigation_response import detect as _l12_detect
+from odia_legal.detectors.l13_post_admission_non_action import detect as _l13_detect
+from odia_legal.detectors.l27_consent_calendar_burial import detect as _l27_detect
+from odia_legal.detectors.l28_vendor_substitution import detect as _l28_detect
 
 from oraculus_di_auditor.legal.detectors._base import DocContext, LegalFinding
 from oraculus_di_auditor.legal.detectors.l1_statutory_applicability import (
@@ -148,13 +162,34 @@ def _parse_doc_context_json(doc_context_json: str) -> DocContext:
 
 
 def _safe_run(detector_cls: type, doc_context_json: str) -> str:
-    """Shared error boundary for @tool wrappers."""
+    """Shared error boundary for @tool wrappers (L-1 through L-10, DocContext interface)."""
     try:
         ctx = _parse_doc_context_json(doc_context_json)
         findings: list[LegalFinding] = detector_cls().detect(ctx, _NULL_RESOLVER)
         return json.dumps([f.to_anomaly_dict() for f in findings])
     except Exception:
         logger.exception("%s tool call failed", detector_cls.__name__)
+        return json.dumps([])
+
+
+def _safe_run_schwartz(detect_fn: Any, doc_context_json: str) -> str:
+    """Shared error boundary for Schwartz-family @tool wrappers (L-11 through L-13).
+
+    Converts doc_context_json to a plain dict for pure-function detectors.
+    Checks text/content/body/raw_text in order so all DocContext text locations work.
+    """
+    try:
+        data: dict[str, Any] = json.loads(doc_context_json)
+        text = ""
+        for key in ("text", "content", "body", "raw_text"):
+            text = str(data.get(key, "") or "")
+            if text.strip():
+                break
+        doc = dict(data)
+        doc["text"] = text
+        return json.dumps(detect_fn(doc))
+    except Exception:
+        logger.exception("Schwartz detector tool call failed")
         return json.dumps([])
 
 
@@ -295,6 +330,87 @@ def run_l10_balancing_test(doc_context_json: str) -> str:
 
 
 # ---------------------------------------------------------------------------
+# @tool wrappers -- Schwartz Monell family L-11 through L-13 (B-16 cleared)
+# ---------------------------------------------------------------------------
+
+
+@tool(
+    description=(
+        "Run L-11 CPRA Refusal Pattern: detect Schwartz Monell Element 1 patterns in public-agency "
+        "CPRA response documents. Identifies: alert governance inconsistency (corrective action absent), "
+        "subpoena insulation (supervisory bypass of IA review), outside-counsel defensive posture "
+        "(HP&B-style deflection), production gap (no-responsive-records contradicted by context), "
+        "and pretextual exemption invocation (statutory exemptions applied beyond their scope)."
+        + _TOOL_DESCRIPTION_SUFFIX
+    )
+)
+def run_l11_cpra_refusal_pattern(doc_context_json: str) -> str:
+    return _safe_run_schwartz(_l11_detect, doc_context_json)
+
+
+@tool(
+    description=(
+        "Run L-12 Litigation Response vs Operational Review: detect Schwartz Monell Element 2 patterns. "
+        "Identifies litigation-response posture substituted for operational reform: backdoor municipal "
+        "immunity (Owen v. City of Independence absent), QI migration into Monell, post-settlement IA "
+        "absence, post-verdict policy absence, and discovery used-and-discarded. Owen (445 U.S. 622) "
+        "and Pembaur (475 U.S. 469) citation markers operational."
+        + _TOOL_DESCRIPTION_SUFFIX
+    )
+)
+def run_l12_litigation_response(doc_context_json: str) -> str:
+    return _safe_run_schwartz(_l12_detect, doc_context_json)
+
+
+@tool(
+    description=(
+        "Run L-13 Post-Admission Non-Action: detect Schwartz Monell Element 3 patterns. "
+        "Identifies post-admission non-action: admission on record without corrective action, "
+        "committed-but-not-executed policies, compliance addendum admissions (CJIS Security Addendum), "
+        "disclosure-and-continued-use of known-deficient practices, and known-and-continued operation "
+        "without remediation." + _TOOL_DESCRIPTION_SUFFIX
+    )
+)
+def run_l13_post_admission_non_action(doc_context_json: str) -> str:
+    return _safe_run_schwartz(_l13_detect, doc_context_json)
+
+
+# ---------------------------------------------------------------------------
+# @tool wrappers -- Foothold Wave 1 family L-27 through L-28 (B-16-equivalent cleared)
+# ---------------------------------------------------------------------------
+
+
+@tool(
+    description=(
+        "Run L-27 Consent Calendar Burial: detect surveillance-contract governance asymmetry "
+        "where ALPR, BWC, or vendor contracts are placed on a consent calendar without "
+        "individual-item deliberation, potentially violating Brown Act action-item requirements "
+        "and AB 481 surveillance technology governance obligations. Detects calendar placement "
+        "anomaly, attachment obfuscation, dollar threshold burial, surveillance policy adoption "
+        "by consent, and vendor MSA burial patterns." + _TOOL_DESCRIPTION_SUFFIX
+    )
+)
+def run_l27_consent_calendar_burial(doc_context_json: str) -> str:
+    return _safe_run_schwartz(_l27_detect, doc_context_json)
+
+
+@tool(
+    description=(
+        "Run L-28 Vendor Substitution Pattern: detect the governance gap created when a "
+        "surveillance vendor is cancelled and replaced by a different vendor whose technology "
+        "preserves identical capability. Implements the Bartholomew v. Parking Concepts "
+        "(118 Cal.App.5th 813 (2026)) statutory-tort liability theory that attaches to "
+        "capability, not the vendor. Detects cancellation plus capability preservation, governance "
+        "gap at substitution, dollar escalation without policy review, cross-jurisdiction "
+        "substitution signal, and capability-based remedy gap."
+        + _TOOL_DESCRIPTION_SUFFIX
+    )
+)
+def run_l28_vendor_substitution(doc_context_json: str) -> str:
+    return _safe_run_schwartz(_l28_detect, doc_context_json)
+
+
+# ---------------------------------------------------------------------------
 # Tool registry
 # ---------------------------------------------------------------------------
 
@@ -309,6 +425,11 @@ DETECTOR_TOOLS = [
     run_l8_case_law_currency,
     run_l9_statute_citation_auditor,
     run_l10_balancing_test,
+    run_l11_cpra_refusal_pattern,
+    run_l12_litigation_response,
+    run_l13_post_admission_non_action,
+    run_l27_consent_calendar_burial,
+    run_l28_vendor_substitution,
 ]
 
 
@@ -353,21 +474,66 @@ _REGISTRY = DetectorRegistry()
 
 
 # ---------------------------------------------------------------------------
+# Schwartz Monell registry (L-11 through L-13, pure-function interface)
+# ---------------------------------------------------------------------------
+
+
+class SchwartzDetectorRegistry:
+    """Holds pure-function detectors for Schwartz Monell (L-11 through L-13) and
+    Foothold Wave 1 (L-27 through L-28) families.
+
+    These detectors accept a plain dict (not DocContext) and return list[dict]
+    directly.  Kept separate from DetectorRegistry to preserve the two distinct
+    interface contracts (class-based DocContext vs pure-function dict).
+    """
+
+    _detect_fns = [_l11_detect, _l12_detect, _l13_detect, _l27_detect, _l28_detect]
+    _names = [
+        "l11_cpra_refusal_pattern",
+        "l12_litigation_response",
+        "l13_post_admission_non_action",
+        "l27_consent_calendar_burial",
+        "l28_vendor_substitution",
+    ]
+
+    def run_all(self, doc: dict[str, Any]) -> list[dict[str, Any]]:
+        findings: list[dict[str, Any]] = []
+        for name, fn in zip(self._names, self._detect_fns, strict=False):
+            try:
+                findings.extend(fn(doc))
+            except Exception:
+                logger.exception(
+                    "Schwartz detector %s failed on document %s",
+                    name,
+                    doc.get("id", ""),
+                )
+        return findings
+
+
+_SCHWARTZ_REGISTRY = SchwartzDetectorRegistry()
+
+
+# ---------------------------------------------------------------------------
 # LangGraph node
 # ---------------------------------------------------------------------------
 
 
 def legal_scan_node(state: dict, resolver: Any = None) -> dict:
-    """LangGraph node: run all L-1 through L-10 detectors on retrieved passages.
+    """LangGraph node: run L-1 through L-13 and L-27 through L-28 detectors on retrieved passages.
 
     Reads state["retrieved_passages"] (list of passage dicts populated by
     cross_reference_node). Writes state["legal_findings"] (list of anomaly dicts
-    from all detectors across all passages).
+    from all 15 detectors across all passages).
+
+    L-1 through L-10 run via DetectorRegistry (DocContext interface).
+    L-11 through L-13 (Schwartz Monell) and L-27 through L-28 (Foothold Wave 1)
+    run via SchwartzDetectorRegistry (dict interface).
+    All findings are merged into a single state["legal_findings"] list.
 
     Compatible with RAIAState and any superset TypedDict. Adds legal_findings
     without modifying any existing key. Never raises; logs per-document failures.
 
-    Graph wiring (Day 9, after B-7 sign-off):
+    Graph wiring:
         builder.add_node("legal_scan", lambda s: legal_scan_node(s))
         builder.add_edge("cross_reference", "legal_scan")
         builder.add_edge("legal_scan", "deepen")
@@ -387,12 +553,55 @@ def legal_scan_node(state: dict, resolver: Any = None) -> dict:
         ctx = build_doc_context_from_passage(passage)
         findings = _REGISTRY.run_all(ctx, r)
         all_findings.extend(f.to_anomaly_dict() for f in findings)
+        schwartz_doc = {
+            "text": ctx.text,
+            "id": ctx.document_id,
+            "jurisdiction": ctx.jurisdiction,
+        }
+        all_findings.extend(_SCHWARTZ_REGISTRY.run_all(schwartz_doc))
 
     state_out = dict(state)
     state_out["legal_findings"] = all_findings
     state_out.setdefault("trace", []).append(
         {
             "node": "legal_scan",
+            "passages_scanned": len(passages),
+            "findings_produced": len(all_findings),
+        }
+    )
+    return state_out
+
+
+def schwartz_scan_node(state: dict) -> dict:
+    """LangGraph node: run L-11 through L-13 Schwartz Monell detectors only.
+
+    Use when RAIA graph wants Schwartz analysis independently of L-1 through L-10.
+    Reads state["retrieved_passages"]. Writes state["schwartz_findings"].
+
+    State contract:
+        Input: state["retrieved_passages"] -> list[dict]
+        Output: state + {"schwartz_findings": list[dict]}
+        Each schwartz_finding dict: {"id", "issue", "severity", "layer", "details"}
+    """
+    passages: list[dict] = state.get("retrieved_passages", [])
+    all_findings: list[dict] = []
+
+    for passage in passages:
+        if not passage.get("document_id"):
+            continue
+        text = str(passage.get("text", "") or "")
+        doc = {
+            "text": text,
+            "id": str(passage.get("document_id", "")),
+            "jurisdiction": str(passage.get("jurisdiction", "")),
+        }
+        all_findings.extend(_SCHWARTZ_REGISTRY.run_all(doc))
+
+    state_out = dict(state)
+    state_out["schwartz_findings"] = all_findings
+    state_out.setdefault("trace", []).append(
+        {
+            "node": "schwartz_scan",
             "passages_scanned": len(passages),
             "findings_produced": len(all_findings),
         }
