@@ -1,4 +1,4 @@
-"""Neurosymbolic Integration -- L-1 through L-13 as callable LangGraph tools.
+"""Neurosymbolic Integration -- L-1 through L-13 and L-27 through L-32 as callable LangGraph tools.
 
 L-1 through L-10 (class-based, DocContext interface) are exposed as @tool-decorated
 functions for LangGraph ToolNode.  DetectorRegistry holds singleton instances for
@@ -9,11 +9,14 @@ functions via SchwartzDetectorRegistry.  They accept plain dict input (not DocCo
 and return list[dict] directly.  Kept in a parallel registry to preserve the two
 distinct interface contracts.
 
+L-27 through L-32 (pure-function, Foothold/ALPR family) follow the same pattern as
+L-11 through L-13 and are registered in SchwartzDetectorRegistry.
+
 Tool calling pattern:
   Each tool accepts doc_context_json: str (JSON-encoded DocContext fields).
   Each tool returns findings_json: str (JSON array of anomaly dicts).
-  DETECTOR_TOOLS list (13 entries after B-16 clearance) is the complete set for
-  ToolNode registration.
+  DETECTOR_TOOLS list (19 entries: L-1 through L-10, L-11 through L-13, L-27 through L-32)
+  is the complete set for ToolNode registration.
   legal_scan_node(state, resolver=None) -> dict runs both registries and merges
   findings into state["legal_findings"].
   schwartz_scan_node(state) -> dict runs the Schwartz family only, writing
@@ -39,6 +42,10 @@ from odia_legal.detectors.l12_litigation_response import detect as _l12_detect
 from odia_legal.detectors.l13_post_admission_non_action import detect as _l13_detect
 from odia_legal.detectors.l27_consent_calendar_burial import detect as _l27_detect
 from odia_legal.detectors.l28_vendor_substitution import detect as _l28_detect
+from odia_legal.detectors.l29_policy_posting_deficiency import detect as _l29_detect
+from odia_legal.detectors.l30_retention_overrun import detect as _l30_detect
+from odia_legal.detectors.l31_hotlist_debt_collection import detect as _l31_detect
+from odia_legal.detectors.l32_pretrial_ability_to_pay import detect as _l32_detect
 
 from oraculus_di_auditor.legal.detectors._base import DocContext, LegalFinding
 from oraculus_di_auditor.legal.detectors.l1_statutory_applicability import (
@@ -411,6 +418,66 @@ def run_l28_vendor_substitution(doc_context_json: str) -> str:
 
 
 # ---------------------------------------------------------------------------
+# @tool wrappers -- ALPR governance family L-29 through L-32
+# ---------------------------------------------------------------------------
+
+
+@tool(
+    description=(
+        "Run L-29 Policy Posting Deficiency: detect Civil Code 1798.90.52(a) ALPR policy "
+        "public-posting violations. Identifies: policy not publicly accessible, content "
+        "deficiency (required disclosure elements absent), policy not updated after capability "
+        "change, multi-agency deployment without individual policies, and grant-funded "
+        "deployment without compliance documentation." + _TOOL_DESCRIPTION_SUFFIX
+    )
+)
+def run_l29_policy_posting_deficiency(doc_context_json: str) -> str:
+    return _safe_run_schwartz(_l29_detect, doc_context_json)
+
+
+@tool(
+    description=(
+        "Run L-30 Retention Overrun: detect Civil Code 1798.90.51(b) 60-day ALPR retention "
+        "cap violations. Identifies: explicit retention period exceeding 60 days, no retention "
+        "schedule documented, hotlist exception overuse, vendor-side retention extension beyond "
+        "agency policy, and network/interoperability retention gaps where data persists in "
+        "shared systems beyond the agency cap." + _TOOL_DESCRIPTION_SUFFIX
+    )
+)
+def run_l30_retention_overrun(doc_context_json: str) -> str:
+    return _safe_run_schwartz(_l30_detect, doc_context_json)
+
+
+@tool(
+    description=(
+        "Run L-31 Hotlist Debt Collection Pattern: detect Ferguson-pattern misuse of ALPR "
+        "infrastructure for revenue generation and debt collection. Identifies: revenue cited "
+        "as primary operational metric, automated towing without officer discretion, fee "
+        "schedule tied to ALPR hits, ALPR data shared with debt collectors, and policy-purpose "
+        "mismatch (public-safety-only policy vs. operational revenue use). Implements the "
+        "DOJ Ferguson Report (2015) and Warren v. City of Chesapeake (4th Cir. 2024) "
+        "constitutional liability framework." + _TOOL_DESCRIPTION_SUFFIX
+    )
+)
+def run_l31_hotlist_debt_collection(doc_context_json: str) -> str:
+    return _safe_run_schwartz(_l31_detect, doc_context_json)
+
+
+@tool(
+    description=(
+        "Run L-32 Pretrial Ability-to-Pay Omission: detect In re Humphrey (Cal. 2021) "
+        "ability-to-pay violations in pretrial custody and release documents. Identifies: "
+        "bail set without ATP inquiry, boilerplate non-individualized ATP findings, electronic "
+        "monitoring fee without ATP assessment, ALPR-to-custody pipeline without Humphrey "
+        "compliance protocol, and agency policy silence on Humphrey requirements. "
+        "8 Cal.5th 1024 citation pattern operational." + _TOOL_DESCRIPTION_SUFFIX
+    )
+)
+def run_l32_pretrial_ability_to_pay(doc_context_json: str) -> str:
+    return _safe_run_schwartz(_l32_detect, doc_context_json)
+
+
+# ---------------------------------------------------------------------------
 # Tool registry
 # ---------------------------------------------------------------------------
 
@@ -430,6 +497,10 @@ DETECTOR_TOOLS = [
     run_l13_post_admission_non_action,
     run_l27_consent_calendar_burial,
     run_l28_vendor_substitution,
+    run_l29_policy_posting_deficiency,
+    run_l30_retention_overrun,
+    run_l31_hotlist_debt_collection,
+    run_l32_pretrial_ability_to_pay,
 ]
 
 
@@ -479,21 +550,35 @@ _REGISTRY = DetectorRegistry()
 
 
 class SchwartzDetectorRegistry:
-    """Holds pure-function detectors for Schwartz Monell (L-11 through L-13) and
-    Foothold Wave 1 (L-27 through L-28) families.
+    """Holds pure-function detectors for Schwartz Monell (L-11 through L-13),
+    Foothold Wave 1 (L-27 through L-28), and ALPR governance (L-29 through L-32) families.
 
     These detectors accept a plain dict (not DocContext) and return list[dict]
     directly.  Kept separate from DetectorRegistry to preserve the two distinct
     interface contracts (class-based DocContext vs pure-function dict).
     """
 
-    _detect_fns = [_l11_detect, _l12_detect, _l13_detect, _l27_detect, _l28_detect]
+    _detect_fns = [
+        _l11_detect,
+        _l12_detect,
+        _l13_detect,
+        _l27_detect,
+        _l28_detect,
+        _l29_detect,
+        _l30_detect,
+        _l31_detect,
+        _l32_detect,
+    ]
     _names = [
         "l11_cpra_refusal_pattern",
         "l12_litigation_response",
         "l13_post_admission_non_action",
         "l27_consent_calendar_burial",
         "l28_vendor_substitution",
+        "l29_policy_posting_deficiency",
+        "l30_retention_overrun",
+        "l31_hotlist_debt_collection",
+        "l32_pretrial_ability_to_pay",
     ]
 
     def run_all(self, doc: dict[str, Any]) -> list[dict[str, Any]]:
@@ -519,15 +604,16 @@ _SCHWARTZ_REGISTRY = SchwartzDetectorRegistry()
 
 
 def legal_scan_node(state: dict, resolver: Any = None) -> dict:
-    """LangGraph node: run L-1 through L-13 and L-27 through L-28 detectors on retrieved passages.
+    """LangGraph node: run L-1 through L-13 and L-27 through L-32 detectors on retrieved passages.
 
     Reads state["retrieved_passages"] (list of passage dicts populated by
     cross_reference_node). Writes state["legal_findings"] (list of anomaly dicts
-    from all 15 detectors across all passages).
+    from all 19 detectors across all passages).
 
     L-1 through L-10 run via DetectorRegistry (DocContext interface).
-    L-11 through L-13 (Schwartz Monell) and L-27 through L-28 (Foothold Wave 1)
-    run via SchwartzDetectorRegistry (dict interface).
+    L-11 through L-13 (Schwartz Monell), L-27 through L-28 (Foothold Wave 1),
+    and L-29 through L-32 (ALPR governance) run via SchwartzDetectorRegistry
+    (dict interface).
     All findings are merged into a single state["legal_findings"] list.
 
     Compatible with RAIAState and any superset TypedDict. Adds legal_findings
