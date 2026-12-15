@@ -94,6 +94,7 @@ def init_db(database_url: str | None = None) -> None:
     # there; only the single-user SQLite path needs this autoamigration.
     if url.startswith("sqlite"):
         _migrate_seen_hash_extraction_columns()
+        _migrate_file_identity_columns()
 
     # v3.0 — Sweep zombie EXECUTING mesh-job rows.
     # MeshExecutionJob rows are written by upload._execute_audit_job to
@@ -147,6 +148,49 @@ def _migrate_seen_hash_extraction_columns() -> None:
         logging.getLogger(__name__).warning(
             "seen_hashes column migration skipped (likely fresh DB or "
             "non-SQLite backend)",
+            exc_info=True,
+        )
+
+
+def _migrate_file_identity_columns() -> None:
+    """Add file-identity / chain-of-custody columns introduced in v3.9.3.
+
+    Columns added to existing tables:
+      documents:  matter_id, source_filename, corpus_path, portal_url
+      analyses:   audit_pass
+      anomalies:  matter_id
+
+    Idempotent and SQLite-only. Uses PRAGMA table_info to discover existing
+    columns before issuing ALTER TABLE so repeated calls are safe.
+    """
+    if _engine is None:
+        return
+    _migrations: list[tuple[str, str, str]] = [
+        ("documents", "matter_id", "VARCHAR(255)"),
+        ("documents", "source_filename", "TEXT"),
+        ("documents", "corpus_path", "TEXT"),
+        ("documents", "portal_url", "TEXT"),
+        ("analyses", "audit_pass", "INTEGER DEFAULT 1"),
+        ("anomalies", "matter_id", "VARCHAR(255)"),
+    ]
+    try:
+        from sqlalchemy import text as _sql_text
+
+        with _engine.begin() as conn:
+            for table, col, col_type in _migrations:
+                cols_result = conn.execute(_sql_text(f"PRAGMA table_info('{table}')"))
+                existing = {row[1] for row in cols_result}
+                if not existing:
+                    continue
+                if col not in existing:
+                    conn.execute(
+                        _sql_text(f"ALTER TABLE {table} ADD COLUMN {col} {col_type}")
+                    )
+    except Exception:  # noqa: BLE001
+        import logging
+
+        logging.getLogger(__name__).warning(
+            "file-identity column migration skipped",
             exc_info=True,
         )
 

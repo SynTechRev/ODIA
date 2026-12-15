@@ -195,11 +195,20 @@ def _run_tier1_pipeline(
     file_bytes: bytes,
     filename: str,
     jurisdiction_id: str | None,
+    *,
+    matter_id: str | None = None,
+    portal_url: str | None = None,
+    corpus_path: str | None = None,
 ) -> dict[str, Any]:
     """Execute the full Tier-1 analysis on a single document.
 
     Kept as a plain function so it can be unit-tested without a FastAPI
     test client.
+
+    matter_id: portal-native identifier (Legistar file number, PrimeGov matter
+        ID, Questys File.ashx ID). Used for file-level finding traceability.
+    portal_url: canonical public URL this document was fetched from.
+    corpus_path: human-navigable relative path {jurisdiction}/{date}/{filename}.
     """
     # Late imports so this module stays importable even when optional deps
     # are missing. The caller (the route wrapper) has already verified
@@ -251,6 +260,9 @@ def _run_tier1_pipeline(
             "sha256": sha256,
             "jurisdiction_id": jurisdiction_id,
             "byte_length": len(file_bytes),
+            "matter_id": matter_id,
+            "portal_url": portal_url,
+            "corpus_path": corpus_path,
         },
         "findings": findings,
         "recursive_scalar_score": score,
@@ -328,13 +340,17 @@ def _persist_tier1_result(
     filename: str,
     jurisdiction_id: str | None,
     result: dict[str, Any],
+    *,
+    matter_id: str | None = None,
+    portal_url: str | None = None,
+    corpus_path: str | None = None,
 ) -> None:
     """Best-effort persistence of a successful Tier 1 pipeline run.
 
     Writes three rows:
       - Document (keyed on sha256 as document_id, unique; skip if exists)
-      - Analysis (counts + score, one row per run)
-      - Anomaly rows (one per finding)
+      - Analysis (counts + score, one row per run; audit_pass incremented)
+      - Anomaly rows (one per finding; matter_id denormalized for fast queries)
 
     v2.7.1 C5 prerequisite: RAIAService queries these tables to build
     cross-jurisdiction synthesis reports. Without this persistence, Tier
@@ -370,41 +386,92 @@ def _persist_tier1_result(
                 session.query(db_models.Document).filter_by(document_id=sha256).first()
             )
             if existing is None:
-                doc_row = db_models.Document(
+                doc_kwargs: dict[str, Any] = dict(
                     document_id=sha256,
                     title=filename[:255] if filename else "unknown",
                     document_type=file_format,
                     jurisdiction=jurisdiction_id,
                 )
+                # File-identity fields — only written when present; NULL for
+                # pre-v3.9.3 ingest paths that don't pass them.
+                if matter_id is not None:
+                    doc_kwargs["matter_id"] = matter_id[:255]
+                if filename:
+                    doc_kwargs["source_filename"] = filename
+                if corpus_path is not None:
+                    doc_kwargs["corpus_path"] = corpus_path
+                if portal_url is not None:
+                    doc_kwargs["portal_url"] = portal_url
+                doc_row = db_models.Document(**doc_kwargs)
                 session.add(doc_row)
                 session.flush()
+            else:
+                # Backfill file-identity columns on re-ingest if they were
+                # missing from the original insert.
+                if matter_id is not None and not existing.matter_id:
+                    existing.matter_id = matter_id[:255]
+                if portal_url is not None and not existing.portal_url:
+                    existing.portal_url = portal_url
+                if corpus_path is not None and not existing.corpus_path:
+                    existing.corpus_path = corpus_path
+                session.flush()
 
-            # Analysis — one new row per ingest call.
-            analysis_row = db_models.Analysis(
+            # Analysis — one new row per ingest call; audit_pass = number of
+            # times this document has been analyzed (1-based).
+            prior_pass_count = (
+                session.query(db_models.Analysis).filter_by(document_id=sha256).count()
+            )
+            analysis_kwargs: dict[str, Any] = dict(
                 document_id=sha256,
                 anomaly_count=len(anomalies),
                 scalar_score=float(score) if score is not None else 0.0,
-                engine_version=os.environ.get("ODIA_VERSION", "3.3.1"),
+                engine_version=os.environ.get("ODIA_VERSION", "3.9.3"),
+                audit_pass=prior_pass_count + 1,
                 metadata_json=json.dumps({"source": "webhook/ingest-and-analyze"}),
             )
+            analysis_row = db_models.Analysis(**analysis_kwargs)
             session.add(analysis_row)
             session.flush()
 
-            # Anomaly rows.
+            # Anomaly rows — matter_id denormalized for fast per-matter queries.
             for a in anomalies:
-                session.add(
-                    db_models.Anomaly(
-                        analysis_id=analysis_row.id,
-                        anomaly_id=a.get("id", "unknown"),
-                        issue=a.get("issue", ""),
-                        severity=a.get("severity", "medium"),
-                        layer=a.get("layer", "unknown"),
-                        details_json=json.dumps(a.get("details", {})),
-                    )
+                anomaly_kwargs: dict[str, Any] = dict(
+                    analysis_id=analysis_row.id,
+                    anomaly_id=a.get("id", "unknown"),
+                    issue=a.get("issue", ""),
+                    severity=a.get("severity", "medium"),
+                    layer=a.get("layer", "unknown"),
+                    details_json=json.dumps(a.get("details", {})),
                 )
+                if matter_id is not None:
+                    anomaly_kwargs["matter_id"] = matter_id[:255]
+                session.add(db_models.Anomaly(**anomaly_kwargs))
             session.commit()
     except Exception as exc:  # noqa: BLE001 — persistence is a nice-to-have
         logger.warning("tier1 persistence failed for sha256=%s: %s", sha256[:16], exc)
+
+    # Counter-archive: write original file + manifest + findings to
+    # data/archive/{jurisdiction}/{date}/{sha256[:12]}/. Best-effort.
+    try:
+        from oraculus_di_auditor.ingestion.archive import write_archive_entry
+
+        _pass = (result.get("findings") or {}).get("metadata", {}).get("audit_pass", 1)
+        # file_bytes not in scope here — the archive captures findings + manifest
+        # but cannot re-write the original bytes from this point. The raw bytes
+        # archive is handled by the caller (ingest scripts) where bytes are present.
+        write_archive_entry(
+            file_bytes=b"",  # placeholder; filled by callers that have bytes
+            filename=filename,
+            jurisdiction=jurisdiction_id,
+            sha256=sha256,
+            findings=result.get("findings") or {},
+            matter_id=matter_id,
+            portal_url=portal_url,
+            corpus_path=corpus_path,
+            audit_pass=_pass if isinstance(_pass, int) else 1,
+        )
+    except Exception as exc:  # noqa: BLE001
+        logger.debug("counter-archive skipped: %s", exc)
 
 
 def _record_webhook_call(
@@ -523,17 +590,18 @@ def register_webhook_routes(app: Any) -> None:
                 "jurisdiction_id": jurisdiction_id,
             }
 
+        _fname = file.filename or "unknown"
         try:
-            # run_in_executor releases the event loop while the CPU-bound
-            # pipeline runs in _ANALYSIS_POOL, allowing uvicorn to accept
-            # the next POST immediately instead of queuing behind this one.
+            # run_in_executor does not support keyword args; use a closure so
+            # the new matter_id/portal_url keyword-only params thread through.
             loop = asyncio.get_event_loop()
             result = await loop.run_in_executor(
                 _ANALYSIS_POOL,
-                _run_tier1_pipeline,
-                data,
-                file.filename or "unknown",
-                jurisdiction_id,
+                lambda: _run_tier1_pipeline(
+                    data,
+                    _fname,
+                    jurisdiction_id,
+                ),
             )
         except Exception as exc:  # noqa: BLE001
             logger.exception("webhook ingest-and-analyze failed")
@@ -702,11 +770,19 @@ def register_webhook_routes(app: Any) -> None:
         if not filename.lower().endswith(".pdf"):
             filename = f"{filename}.pdf"
 
+        # corpus_path: {jurisdiction}/{date}/{filename} from fetch time
+        from datetime import UTC, datetime
+
+        _today = datetime.now(UTC).strftime("%Y-%m-%d")
+        _corpus_path = f"{jurisdiction_id or 'unknown'}/{_today}/{filename}"
+
         try:
             result = _run_tier1_pipeline(
                 file_bytes=file_bytes,
                 filename=filename,
                 jurisdiction_id=jurisdiction_id,
+                portal_url=url,
+                corpus_path=_corpus_path,
             )
         except Exception as exc:  # noqa: BLE001
             logger.exception("webhook scrape-and-ingest failed")
@@ -736,6 +812,8 @@ def register_webhook_routes(app: Any) -> None:
             filename=filename,
             jurisdiction_id=jurisdiction_id,
             result=result,
+            portal_url=url,
+            corpus_path=_corpus_path,
         )
         return {
             "status": "ok",
@@ -1258,11 +1336,18 @@ def _run_scrape_job_background(
     state["filename"] = filename
 
     state["status"] = "auditing"
+    from datetime import UTC, datetime
+
+    _today = datetime.now(UTC).strftime("%Y-%m-%d")
+    _corpus_path = f"{jurisdiction_id or 'unknown'}/{_today}/{filename}"
+
     try:
         result = _run_tier1_pipeline(
             file_bytes=file_bytes,
             filename=filename,
             jurisdiction_id=jurisdiction_id,
+            portal_url=url,
+            corpus_path=_corpus_path,
         )
     except Exception as exc:  # noqa: BLE001
         logger.exception("scrape job %s pipeline failed", job_id)
@@ -1280,6 +1365,8 @@ def _run_scrape_job_background(
         filename=filename,
         jurisdiction_id=jurisdiction_id,
         result=result,
+        portal_url=url,
+        corpus_path=_corpus_path,
     )
 
     state["status"] = "completed"

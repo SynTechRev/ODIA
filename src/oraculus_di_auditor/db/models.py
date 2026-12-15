@@ -53,6 +53,17 @@ class Document(Base):  # type: ignore
     )
     metadata_json = Column(Text)  # JSON blob for extensibility
 
+    # File-identity / chain-of-custody fields (added v3.9.3)
+    # matter_id: Legistar file number, PrimeGov matter ID, Questys File.ashx ID,
+    #   or any portal-native identifier for the governing matter.
+    matter_id = Column(String(255), index=True)
+    # source_filename: original filename exactly as the portal reported it.
+    source_filename = Column(Text)
+    # corpus_path: human-navigable relative path  {jurisdiction}/{YYYY-MM-DD}/{filename}
+    corpus_path = Column(Text)
+    # portal_url: the canonical public URL this document was fetched from.
+    portal_url = Column(Text)
+
     # Relationships
     provenance = relationship("Provenance", back_populates="document", uselist=False)
     sections = relationship("Section", back_populates="document")
@@ -140,6 +151,9 @@ class Analysis(Base):  # type: ignore
     engine_version = Column(String(20))
     summary = Column(Text)  # Phase 4 addition
     metadata_json = Column(Text)  # JSON blob for additional fields
+    # audit_pass: 1-based counter; each re-analysis against an updated detector
+    # suite increments this. Enables per-pass delta reports.
+    audit_pass = Column(Integer, default=1)
 
     # Relationships
     document = relationship("Document", back_populates="analyses")
@@ -165,6 +179,9 @@ class Anomaly(Base):  # type: ignore
         String(50), nullable=False, index=True
     )  # fiscal, constitutional, etc.
     details_json = Column(Text)  # JSON blob with structured details
+    # matter_id: denormalized from Document for fast per-matter finding queries
+    # without a join through Analysis. Null for pre-v3.9.3 rows.
+    matter_id = Column(String(255), index=True)
 
     # Relationship
     analysis = relationship("Analysis", back_populates="anomalies")

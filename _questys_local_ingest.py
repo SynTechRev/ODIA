@@ -1,17 +1,20 @@
-"""Local in-process ingest of Questys File.ashx docs (v2 — throttled + DB-init).
+"""Local in-process ingest of Tulare County public documents (v3 -- Drupal).
 
-v1 lessons:
-- File.ashx requires a Questys session cookie (Search/Default.aspx GET sets it).
-- After ~5 rapid downloads Questys throttles and returns a 14-byte response.
-- The webhook-flow's _persist_tier1_result requires init_db() — calling
-  it directly from a fresh process needs explicit DB init.
+v2 scraped the Questys CMX portal (publicdocs.co.tulare.ca.us/File.ashx?id=N).
+That portal redirected permanently to tularecounty.ca.gov (Drupal 10) in late
+2026. v3 reads direct download URLs from the manifest produced by the updated
+_questys_harvest.py and downloads files from those URLs without needing a
+Questys session cookie.
 
-v2:
-- init_db() before any pipeline call.
-- Throttle: 3 sec between requests + 20 sec pause every 10 downloads.
-- Retry tiny responses (< 1000 bytes from a non-html content-type) with
-  60-sec backoff up to 3 attempts.
-- Hard reject login-page HTML responses by content sniff.
+Backward-compatible: manifests from v2 that contain only integer IDs with no
+'url' field are still accepted (the File.ashx URL is reconstructed from the ID
+so old manifests can be retried, though those URLs will also 404 now).
+
+v3 changes:
+- No Questys session warmup required.
+- Download URL read from manifest['ids'][key]['url'] field.
+- Throttle maintained: 3 sec between downloads + 20 sec every 10.
+- Same retry / login-page-rejection / dedup logic as v2.
 """
 
 import hashlib
@@ -25,6 +28,8 @@ from oraculus_di_auditor.db.session import init_db
 
 init_db()
 
+import argparse as _argparse  # noqa: E402
+
 from curl_cffi import requests  # noqa: E402
 
 from oraculus_di_auditor.interface.routes.webhook import (  # noqa: E402
@@ -34,11 +39,34 @@ from oraculus_di_auditor.interface.routes.webhook import (  # noqa: E402
     _run_tier1_pipeline,
 )
 
+_ap = _argparse.ArgumentParser(description="Questys local ingest")
+_ap.add_argument(
+    "--manifest",
+    default="_questys_harvested_ids.json",
+    help=(
+        "Harvested IDs manifest (default: BOS harvest; "
+        "pass _questys_tcpd_ids.json for TCPD probation run)"
+    ),
+)
+_ap.add_argument(
+    "--jurisdiction",
+    default="tulare-county",
+    help="ODIA jurisdiction tag (use 'tcpd' for Probation Department docs)",
+)
+_ap.add_argument(
+    "--log",
+    default=None,
+    help="Log file path (default: _questys_<jurisdiction>_ingest_log.json)",
+)
+_ARGS = _ap.parse_args()
+
 UA = "chrome131"
-QUESTYS_BASE = "https://publicdocs.co.tulare.ca.us/questys.cmx.webclient/"
-JURISDICTION = "tulare-county"
-MANIFEST = "_questys_harvested_ids.json"
-LOG_PATH = "_questys_local_ingest_log.json"
+# Retained for backward-compat reconstruction of old Questys File.ashx URLs
+# (those 404 now but old manifests will at least not crash on startup).
+_QUESTYS_LEGACY_BASE = "https://publicdocs.co.tulare.ca.us/questys.cmx.webclient/"
+JURISDICTION = _ARGS.jurisdiction
+MANIFEST = _ARGS.manifest
+LOG_PATH = _ARGS.log or f"_questys_{JURISDICTION.replace('-', '_')}_ingest_log.json"
 EXT_FILTER = {".pdf", ".doc", ".docx", ".html", ".htm", ".tif", ".tiff"}
 
 PAUSE_BETWEEN_DOWNLOADS_SEC = 3.0
@@ -125,7 +153,7 @@ def save_log(log):
     Path(LOG_PATH).write_text(json.dumps(log, indent=2), encoding="utf-8")
 
 
-def main():
+def main():  # noqa: C901
     manifest = load_manifest()
     log = load_log()
 
@@ -145,18 +173,14 @@ def main():
         todo.append((did, meta))
 
     print(f"manifest: {len(manifest)} IDs  |  resume log: {len(log)} entries")
-    print(
-        f"to ingest: {len(todo)} (skipped {len(log) - sum(1 for d, _ in todo if d in log)} truly-done)"
-    )
+    done_count = sum(1 for d, _ in todo if d in log)
+    print(f"to ingest: {len(todo)} (skipped {len(log) - done_count} truly-done)")
 
     if not todo:
         return
 
     sess = requests.Session(impersonate=UA)
-    r = sess.get(QUESTYS_BASE + "Search/Default.aspx", timeout=30)
-    print(
-        f"session warmup: {r.status_code} ({len(r.content)}B)  cookies: {len(sess.cookies)}"
-    )
+    # No session warmup needed -- Drupal serves direct URLs without cookies.
 
     start = time.time()
     completed = 0
@@ -165,9 +189,13 @@ def main():
     download_failed = 0
 
     for i, (did, meta) in enumerate(todo, 1):
-        fn = meta.get("filename") or f"questys_{did}.{meta.get('ext', 'bin')}"
+        fn = meta.get("filename") or f"tulare_{did}.{meta.get('ext', 'bin')}"
         ext = meta.get("ext", "")
-        url = f"{QUESTYS_BASE}File.ashx?id={did}&v=1"
+        # v3 manifests carry a direct 'url' field; v2 (legacy Questys) manifests
+        # do not -- fall back to reconstructed File.ashx URL for backward compat.
+        url = meta.get("url") or f"{_QUESTYS_LEGACY_BASE}File.ashx?id={did}&v=1"
+        # matter_id: use URL path for v3 manifests, integer key for v2
+        matter_id = meta.get("url", "").split("tularecounty.ca.gov")[-1] or str(did)
 
         # Throttling between downloads
         if i > 1:
@@ -208,14 +236,24 @@ def main():
                 "ext": ext,
                 "bytes": len(r.content),
             }
-            print(
-                f"  [{i:>3}/{len(todo)}] id={did} fn={fn[:50]:<50}  dedup ({len(r.content)}B)"
-            )
+            nb = len(r.content)
+            print(f"  [{i:>3}/{len(todo)}] id={did} fn={fn[:50]:<50}  dedup ({nb}B)")
             continue
+
+        portal_url = url  # direct Drupal URL (or legacy File.ashx for v2 manifests)
+        from datetime import UTC, datetime
+
+        _today = datetime.now(UTC).strftime("%Y-%m-%d")
+        corpus_path = f"{JURISDICTION}/{_today}/{fn}"
 
         try:
             result = _run_tier1_pipeline(
-                file_bytes=r.content, filename=fn, jurisdiction_id=JURISDICTION
+                file_bytes=r.content,
+                filename=fn,
+                jurisdiction_id=JURISDICTION,
+                matter_id=matter_id,
+                portal_url=portal_url,
+                corpus_path=corpus_path,
             )
         except Exception as exc:
             log[did] = {
@@ -237,8 +275,31 @@ def main():
                 sha256=sha256, document_id=doc_id, jurisdiction_id=JURISDICTION
             )
             _persist_tier1_result(
-                sha256=sha256, filename=fn, jurisdiction_id=JURISDICTION, result=result
+                sha256=sha256,
+                filename=fn,
+                jurisdiction_id=JURISDICTION,
+                result=result,
+                matter_id=matter_id,
+                portal_url=portal_url,
+                corpus_path=corpus_path,
             )
+            # Counter-archive: write raw bytes + manifest + findings to
+            # data/archive/{jurisdiction}/{date}/{sha256[:12]}/
+            try:
+                from oraculus_di_auditor.ingestion.archive import write_archive_entry
+
+                write_archive_entry(
+                    file_bytes=r.content,
+                    filename=fn,
+                    jurisdiction=JURISDICTION,
+                    sha256=sha256,
+                    findings=result.get("findings") or {},
+                    matter_id=matter_id,
+                    portal_url=portal_url,
+                    corpus_path=corpus_path,
+                )
+            except Exception as arc_exc:
+                print(f"  [{i:>3}/{len(todo)}] id={did}  archive warn: {arc_exc}")
         except Exception as exc:
             print(f"  [{i:>3}/{len(todo)}] id={did}  persist warn: {exc}")
 
