@@ -446,6 +446,16 @@ def _register_feature_routes(app: Any) -> None:  # noqa: C901
     except Exception as e:
         logger.warning(f"Matter routes not available: {e}")
 
+    try:
+        from .routes.delta import register_delta_routes
+
+        # v3.9.3 — Multi-pass audit delta: finding diff between two passes.
+        # Exposes GET /api/v1/document/{document_id}/delta.
+        register_delta_routes(app)
+        logger.info("Delta routes registered")
+    except Exception as e:
+        logger.warning(f"Delta routes not available: {e}")
+
 
 def _init_database_at_startup() -> None:
     """Best-effort DB schema bootstrap at app start (v2.7.3 V1).

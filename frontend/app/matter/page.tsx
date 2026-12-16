@@ -26,6 +26,65 @@ import type {
 } from '@/lib/api/client';
 
 // ---------------------------------------------------------------------------
+// Client-side delta computation (avoids an extra round-trip since we
+// already have all findings loaded in the matter view response).
+// ---------------------------------------------------------------------------
+
+interface DeltaResult {
+  passA: number;
+  passB: number;
+  scalarDelta: number | null;
+  findingCountDelta: number;
+  added: MatterFinding[];
+  removed: MatterFinding[];
+  changed: { anomaly_id: string; issue: string; from: string; to: string }[];
+  severityDelta: { critical: number; high: number; medium: number; low: number };
+}
+
+function computePassDelta(passA: MatterPass, passB: MatterPass): DeltaResult {
+  const idsA = new Set(passA.findings.map((f) => f.anomaly_id).filter(Boolean));
+  const idsB = new Set(passB.findings.map((f) => f.anomaly_id).filter(Boolean));
+
+  const added = passB.findings.filter((f) => f.anomaly_id && !idsA.has(f.anomaly_id));
+  const removed = passA.findings.filter((f) => f.anomaly_id && !idsB.has(f.anomaly_id));
+
+  const mapA = new Map(passA.findings.map((f) => [f.anomaly_id, f]));
+  const mapB = new Map(passB.findings.map((f) => [f.anomaly_id, f]));
+  const changed: DeltaResult['changed'] = [];
+  for (const id of idsA) {
+    if (idsB.has(id)) {
+      const fA = mapA.get(id)!;
+      const fB = mapB.get(id)!;
+      if (fA.severity !== fB.severity) {
+        changed.push({ anomaly_id: id, issue: fB.issue, from: fA.severity, to: fB.severity });
+      }
+    }
+  }
+
+  const sevKeys = ['critical', 'high', 'medium', 'low'] as const;
+  const severityDelta = {} as DeltaResult['severityDelta'];
+  for (const k of sevKeys) {
+    severityDelta[k] = (passB.by_severity[k] ?? 0) - (passA.by_severity[k] ?? 0);
+  }
+
+  const scalarDelta =
+    passA.scalar_score != null && passB.scalar_score != null
+      ? Math.round((passB.scalar_score - passA.scalar_score) * 1e6) / 1e6
+      : null;
+
+  return {
+    passA: passA.audit_pass,
+    passB: passB.audit_pass,
+    scalarDelta,
+    findingCountDelta: passB.anomaly_count - passA.anomaly_count,
+    added,
+    removed,
+    changed,
+    severityDelta,
+  };
+}
+
+// ---------------------------------------------------------------------------
 // Constants / helpers
 // ---------------------------------------------------------------------------
 
@@ -204,6 +263,113 @@ function FindingsTable({ findings }: { findings: MatterFinding[] }) {
   );
 }
 
+// ---------------------------------------------------------------------------
+// DeltaPanel - shows diff between two adjacent passes
+// ---------------------------------------------------------------------------
+
+function DeltaArrow({ delta }: { delta: number }) {
+  if (delta === 0) return <span className="text-gray-400">0</span>;
+  const cls = delta > 0 ? 'text-red-500' : 'text-emerald-500';
+  const sign = delta > 0 ? '+' : '';
+  return <span className={cls}>{sign}{delta}</span>;
+}
+
+function DeltaPanel({ passA, passB }: { passA: MatterPass; passB: MatterPass }) {
+  const [expanded, setExpanded] = useState(false);
+  const delta = useMemo(() => computePassDelta(passA, passB), [passA, passB]);
+  const hasChanges =
+    delta.added.length > 0 || delta.removed.length > 0 || delta.changed.length > 0;
+
+  return (
+    <div className="border-l-2 border-dashed border-gray-200 dark:border-gray-700 ml-4 pl-4 py-1">
+      <div
+        className="flex items-center gap-3 cursor-pointer select-none"
+        onClick={() => setExpanded((x) => !x)}
+        role="button"
+        tabIndex={0}
+        onKeyDown={(e) => e.key === 'Enter' && setExpanded((x) => !x)}
+      >
+        <span className="text-xs text-gray-400 uppercase tracking-wider">
+          delta pass {delta.passA} to {delta.passB}
+        </span>
+        <span className="text-xs">
+          findings: <DeltaArrow delta={delta.findingCountDelta} />
+        </span>
+        {delta.scalarDelta != null && (
+          <span className="text-xs">
+            score:{' '}
+            <span className={delta.scalarDelta > 0 ? 'text-emerald-500' : delta.scalarDelta < 0 ? 'text-red-500' : 'text-gray-400'}>
+              {delta.scalarDelta > 0 ? '+' : ''}{delta.scalarDelta.toFixed(3)}
+            </span>
+          </span>
+        )}
+        {hasChanges && (
+          <span className="text-xs text-gray-400">{expanded ? 'collapse' : 'expand'}</span>
+        )}
+        {!hasChanges && (
+          <span className="text-xs text-gray-300 italic">no finding changes</span>
+        )}
+      </div>
+
+      {expanded && hasChanges && (
+        <div className="mt-3 space-y-3">
+          {delta.added.length > 0 && (
+            <div>
+              <p className="text-xs font-semibold text-emerald-600 uppercase tracking-wider mb-1">
+                Added ({delta.added.length})
+              </p>
+              <div className="space-y-1">
+                {delta.added.map((f) => (
+                  <div key={f.id} className="flex items-start gap-2 text-xs">
+                    <span className={sevBadge(f.severity)}>{f.severity}</span>
+                    <span className="text-gray-600 dark:text-gray-400">{f.layer}</span>
+                    <span className="text-gray-700 dark:text-gray-300">{f.issue}</span>
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
+
+          {delta.removed.length > 0 && (
+            <div>
+              <p className="text-xs font-semibold text-red-500 uppercase tracking-wider mb-1">
+                Removed ({delta.removed.length})
+              </p>
+              <div className="space-y-1">
+                {delta.removed.map((f) => (
+                  <div key={f.id} className="flex items-start gap-2 text-xs line-through opacity-60">
+                    <span className={sevBadge(f.severity)}>{f.severity}</span>
+                    <span className="text-gray-600 dark:text-gray-400">{f.layer}</span>
+                    <span className="text-gray-700 dark:text-gray-300">{f.issue}</span>
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
+
+          {delta.changed.length > 0 && (
+            <div>
+              <p className="text-xs font-semibold text-amber-500 uppercase tracking-wider mb-1">
+                Severity changed ({delta.changed.length})
+              </p>
+              <div className="space-y-1">
+                {delta.changed.map((c) => (
+                  <div key={c.anomaly_id} className="flex items-start gap-2 text-xs">
+                    <span className={sevBadge(c.from)}>{c.from}</span>
+                    <span className="text-gray-400">to</span>
+                    <span className={sevBadge(c.to)}>{c.to}</span>
+                    <span className="text-gray-700 dark:text-gray-300">{c.issue}</span>
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
+        </div>
+      )}
+    </div>
+  );
+}
+
 function PassCard({ pass }: { pass: MatterPass }) {
   const [expanded, setExpanded] = useState(false);
   return (
@@ -310,8 +476,13 @@ function DocumentCard({ doc }: { doc: MatterDocument }) {
             {doc.passes.length === 0 ? (
               <p className="text-xs text-gray-400">No audit passes recorded.</p>
             ) : (
-              doc.passes.map((p) => (
-                <PassCard key={`${p.analysis_id}-${p.audit_pass}`} pass={p} />
+              doc.passes.map((p, idx) => (
+                <React.Fragment key={`${p.analysis_id}-${p.audit_pass}`}>
+                  {idx > 0 && (
+                    <DeltaPanel passA={doc.passes[idx - 1]} passB={p} />
+                  )}
+                  <PassCard pass={p} />
+                </React.Fragment>
               ))
             )}
           </div>

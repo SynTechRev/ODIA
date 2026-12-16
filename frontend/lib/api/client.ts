@@ -542,6 +542,26 @@ export class APIClient {
     );
     return data;
   }
+
+  // -------------------------------------------------------------------------
+  // Multi-pass delta (v3.9.3) — finding diff between two audit passes
+  // -------------------------------------------------------------------------
+
+  /** GET /api/v1/document/{documentId}/delta — diff between two audit passes */
+  async getDocumentDelta(
+    documentId: string,
+    passA?: number,
+    passB?: number,
+  ): Promise<DeltaResponse> {
+    const params: Record<string, number> = {};
+    if (passA != null) params.pass_a = passA;
+    if (passB != null) params.pass_b = passB;
+    const { data } = await this.http.get<DeltaResponse>(
+      `/api/v1/document/${encodeURIComponent(documentId)}/delta`,
+      { params },
+    );
+    return data;
+  }
 }
 
 // ---------------------------------------------------------------------------
@@ -885,4 +905,34 @@ export interface MatterSearchResponse {
   items: MatterSearchItem[];
   total: number;
   query: string;
+}
+
+// ---------------------------------------------------------------------------
+// Multi-pass delta types (v3.9.3)
+// ---------------------------------------------------------------------------
+
+export interface DeltaChangedFinding {
+  anomaly_id: string;
+  issue: string;
+  severity_from: string;
+  severity_to: string;
+}
+
+export interface DeltaResponse {
+  available: boolean;
+  document_id: string;
+  pass_a: number;
+  pass_b: number;
+  analysis_a_id: number | null;
+  analysis_b_id: number | null;
+  scalar_delta: number | null;
+  finding_count_a: number;
+  finding_count_b: number;
+  finding_count_delta: number;
+  findings_added: MatterFinding[];
+  findings_removed: MatterFinding[];
+  findings_changed: DeltaChangedFinding[];
+  by_severity_a: { critical: number; high: number; medium: number; low: number };
+  by_severity_b: { critical: number; high: number; medium: number; low: number };
+  severity_delta: { critical: number; high: number; medium: number; low: number };
 }
