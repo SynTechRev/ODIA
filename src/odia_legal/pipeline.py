@@ -31,6 +31,11 @@ LEGAL_DETECTOR_MODULES: list[str] = [
     "odia_legal.detectors.l8_case_law_currency",
     "odia_legal.detectors.l9_recodification",
     "odia_legal.detectors.l10_balancing_test",
+    "odia_legal.detectors.l11_cpra_refusal_pattern",
+    "odia_legal.detectors.l12_litigation_response",
+    "odia_legal.detectors.l13_post_admission_non_action",
+    "odia_legal.detectors.l27_consent_calendar_burial",
+    "odia_legal.detectors.l28_vendor_substitution",
 ]
 
 
