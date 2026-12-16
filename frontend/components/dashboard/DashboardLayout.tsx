@@ -58,6 +58,7 @@ const sidebarNav: NavItem[] = [
   { name: 'Analysis',      href: '/analysis',      Icon: AnalysisIcon,     group: 'Workflow' },
 
   { name: 'Documents',     href: '/documents',     Icon: DocumentsIcon,    group: 'Evidence' },
+  { name: 'Matter View',   href: '/matter',        Icon: DocumentsIcon,    group: 'Evidence' },
   { name: 'Results',       href: '/results',       Icon: ResultsIcon,      group: 'Evidence' },
   { name: 'Anomalies',     href: '/anomalies',     Icon: AnomaliesIcon,    group: 'Evidence' },
   { name: 'Synthesis',     href: '/synthesis',     Icon: SynthesisIcon,    group: 'Evidence' },

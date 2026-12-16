@@ -518,6 +518,30 @@ export class APIClient {
     );
     return data;
   }
+
+  // -------------------------------------------------------------------------
+  // Matter view (v3.9.3) — file-level chain-of-custody
+  // -------------------------------------------------------------------------
+
+  /** GET /api/v1/matter/search — search matters by matter_id or filename */
+  async searchMatters(q: string, jurisdiction?: string, limit = 25): Promise<MatterSearchResponse> {
+    const params: Record<string, string | number> = { q, limit };
+    if (jurisdiction) params.jurisdiction = jurisdiction;
+    const { data } = await this.http.get<MatterSearchResponse>(
+      '/api/v1/matter/search',
+      { params },
+    );
+    return data;
+  }
+
+  /** GET /api/v1/matter/{matter_id} — full chain-of-custody for a matter */
+  async getMatter(matterId: string): Promise<MatterViewResponse> {
+    const encoded = encodeURIComponent(matterId);
+    const { data } = await this.http.get<MatterViewResponse>(
+      `/api/v1/matter/${encoded}`,
+    );
+    return data;
+  }
 }
 
 // ---------------------------------------------------------------------------
@@ -794,4 +818,71 @@ export interface LegalExplainResponse {
   output: string;
   finding_count: number;
   summary: string;
+}
+
+// ---------------------------------------------------------------------------
+// Matter view types (v3.9.3)
+// ---------------------------------------------------------------------------
+
+export interface MatterFinding {
+  id: number;
+  anomaly_id: string;
+  issue: string;
+  severity: string;
+  layer: string;
+  details: Record<string, unknown>;
+  matter_id: string | null;
+}
+
+export interface MatterPass {
+  audit_pass: number;
+  analysis_id: number;
+  analysis_timestamp: string | null;
+  scalar_score: number | null;
+  severity_score: number | null;
+  engine_version: string | null;
+  summary: string | null;
+  anomaly_count: number;
+  by_severity: { critical: number; high: number; medium: number; low: number };
+  findings: MatterFinding[];
+}
+
+export interface MatterDocument {
+  document_id: string;
+  matter_id: string | null;
+  source_filename: string | null;
+  corpus_path: string | null;
+  portal_url: string | null;
+  title: string;
+  jurisdiction: string | null;
+  document_type: string;
+  created_at: string | null;
+  passes: MatterPass[];
+}
+
+export interface MatterViewResponse {
+  available: boolean;
+  matter_id: string;
+  documents: MatterDocument[];
+  total_passes: number;
+  total_findings: number;
+  by_severity: { critical: number; high: number; medium: number; low: number };
+}
+
+export interface MatterSearchItem {
+  document_id: string;
+  matter_id: string | null;
+  source_filename: string | null;
+  corpus_path: string | null;
+  portal_url: string | null;
+  title: string;
+  jurisdiction: string | null;
+  document_type: string;
+  created_at: string | null;
+}
+
+export interface MatterSearchResponse {
+  items: MatterSearchItem[];
+  total: number;
+  query: string;
 }

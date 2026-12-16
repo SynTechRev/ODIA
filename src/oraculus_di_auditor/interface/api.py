@@ -434,6 +434,18 @@ def _register_feature_routes(app: Any) -> None:  # noqa: C901
     except Exception as e:
         logger.warning(f"Legal routes not available: {e}")
 
+    try:
+        from .routes.matter import register_matter_routes
+
+        # v3.9.3 — File-level matter view: chain-of-custody per matter_id.
+        # Exposes GET /api/v1/matter/{matter_id} (full audit pass history +
+        # all findings) and GET /api/v1/matter/search (matter_id / filename
+        # search). Backs the /matter frontend page.
+        register_matter_routes(app)
+        logger.info("Matter-view routes registered")
+    except Exception as e:
+        logger.warning(f"Matter routes not available: {e}")
+
 
 def _init_database_at_startup() -> None:
     """Best-effort DB schema bootstrap at app start (v2.7.3 V1).
