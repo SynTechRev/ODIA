@@ -341,6 +341,7 @@ def _persist_tier1_result(
     jurisdiction_id: str | None,
     result: dict[str, Any],
     *,
+    file_bytes: bytes = b"",
     matter_id: str | None = None,
     portal_url: str | None = None,
     corpus_path: str | None = None,
@@ -456,11 +457,8 @@ def _persist_tier1_result(
         from oraculus_di_auditor.ingestion.archive import write_archive_entry
 
         _pass = (result.get("findings") or {}).get("metadata", {}).get("audit_pass", 1)
-        # file_bytes not in scope here — the archive captures findings + manifest
-        # but cannot re-write the original bytes from this point. The raw bytes
-        # archive is handled by the caller (ingest scripts) where bytes are present.
         write_archive_entry(
-            file_bytes=b"",  # placeholder; filled by callers that have bytes
+            file_bytes=file_bytes,
             filename=filename,
             jurisdiction=jurisdiction_id,
             sha256=sha256,
@@ -638,6 +636,7 @@ def register_webhook_routes(app: Any) -> None:
             filename=file.filename or "unknown",
             jurisdiction_id=jurisdiction_id,
             result=result,
+            file_bytes=data,
         )
         return {"status": "ok", "already_seen": False, **result}
 
@@ -812,6 +811,7 @@ def register_webhook_routes(app: Any) -> None:
             filename=filename,
             jurisdiction_id=jurisdiction_id,
             result=result,
+            file_bytes=file_bytes,
             portal_url=url,
             corpus_path=_corpus_path,
         )
@@ -1365,6 +1365,7 @@ def _run_scrape_job_background(
         filename=filename,
         jurisdiction_id=jurisdiction_id,
         result=result,
+        file_bytes=file_bytes,
         portal_url=url,
         corpus_path=_corpus_path,
     )

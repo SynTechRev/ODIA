@@ -279,27 +279,11 @@ def main():  # noqa: C901
                 filename=fn,
                 jurisdiction_id=JURISDICTION,
                 result=result,
+                file_bytes=r.content,
                 matter_id=matter_id,
                 portal_url=portal_url,
                 corpus_path=corpus_path,
             )
-            # Counter-archive: write raw bytes + manifest + findings to
-            # data/archive/{jurisdiction}/{date}/{sha256[:12]}/
-            try:
-                from oraculus_di_auditor.ingestion.archive import write_archive_entry
-
-                write_archive_entry(
-                    file_bytes=r.content,
-                    filename=fn,
-                    jurisdiction=JURISDICTION,
-                    sha256=sha256,
-                    findings=result.get("findings") or {},
-                    matter_id=matter_id,
-                    portal_url=portal_url,
-                    corpus_path=corpus_path,
-                )
-            except Exception as arc_exc:
-                print(f"  [{i:>3}/{len(todo)}] id={did}  archive warn: {arc_exc}")
         except Exception as exc:
             print(f"  [{i:>3}/{len(todo)}] id={did}  persist warn: {exc}")
 
