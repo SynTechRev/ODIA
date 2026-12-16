@@ -237,7 +237,14 @@ def main():
                 sha256=sha256, document_id=doc_id, jurisdiction_id=JURISDICTION
             )
             _persist_tier1_result(
-                sha256=sha256, filename=fn, jurisdiction_id=JURISDICTION, result=result
+                sha256=sha256,
+                filename=fn,
+                jurisdiction_id=JURISDICTION,
+                result=result,
+                file_bytes=r.content,
+                matter_id=matter_id,
+                portal_url=portal_url,
+                corpus_path=corpus_path,
             )
         except Exception as exc:
             print(f"  [{i:>3}/{len(todo)}] id={did}  persist warn: {exc}")
