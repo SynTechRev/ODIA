@@ -9,6 +9,7 @@ Archive layout:
     data/archive/{jurisdiction}/{YYYY-MM-DD}/{sha256[:12]}/
         original.{ext}      -- raw file bytes, bit-for-bit copy of what was ingested
         manifest.json       -- chain-of-custody record
+        manifest.json.sig   -- detached Ed25519+ML-DSA-87 signature (when key present)
         findings.json       -- complete findings dict from the analysis pass
 
 manifest.json fields:
@@ -23,6 +24,11 @@ manifest.json fields:
     file_size_bytes -- byte length of the original file
     audit_pass      -- which pass of analysis produced this archive entry
     engine_version  -- ODIA_VERSION env var at ingest time
+
+manifest.json.sig fields (HybridSignature JSON):
+    algorithm       -- "ed25519+ml-dsa-87" | "ed25519"
+    ed25519_sig     -- hex-encoded Ed25519 signature over manifest.json bytes
+    ml_dsa_sig      -- hex-encoded ML-DSA-87 signature (None when liboqs absent)
 
 The archive is append-only. Each re-analysis (audit pass N+1) writes a new
 audit_pass-N+1 subdirectory suffix rather than overwriting the original, so
@@ -72,6 +78,26 @@ def _safe_filename(name: str) -> str:
     return re.sub(r'[\\/:*?"<>|]', "_", name)
 
 
+def _sign_manifest(manifest_bytes: bytes, sig_path: Path) -> None:
+    """Write a detached HybridSignature over manifest_bytes to sig_path.
+
+    Best-effort: silently skipped when no signing key is configured.
+    """
+    try:
+        from oraculus_di_auditor.legal.saber.signing import SigningKey  # noqa: PLC0415
+
+        key = SigningKey.from_env()
+        sig = key.sign(manifest_bytes)
+        sig_path.write_text(
+            json.dumps(sig.to_dict(), indent=2, ensure_ascii=False), encoding="utf-8"
+        )
+        logger.debug("manifest signed: %s algorithm=%s", sig_path, sig.algorithm)
+    except FileNotFoundError:
+        logger.debug("no SABER signing key configured; manifest unsigned")
+    except Exception as exc:  # noqa: BLE001
+        logger.warning("manifest signing failed: %s", exc)
+
+
 def write_archive_entry(
     *,
     file_bytes: bytes,
@@ -119,9 +145,14 @@ def write_archive_entry(
             "audit_pass": audit_pass,
             "engine_version": os.environ.get("ODIA_VERSION", "3.9.3"),
         }
-        (entry_dir / "manifest.json").write_text(
-            json.dumps(manifest, indent=2, ensure_ascii=False), encoding="utf-8"
+        manifest_bytes = json.dumps(manifest, indent=2, ensure_ascii=False).encode(
+            "utf-8"
         )
+        manifest_path = entry_dir / "manifest.json"
+        manifest_path.write_bytes(manifest_bytes)
+
+        # Detached signature over manifest bytes (S.A.B.E.R. M3)
+        _sign_manifest(manifest_bytes, entry_dir / "manifest.json.sig")
 
         # Findings
         (entry_dir / "findings.json").write_text(
@@ -134,3 +165,76 @@ def write_archive_entry(
     except Exception as exc:  # noqa: BLE001
         logger.warning("archive write failed for sha256=%s: %s", sha256[:12], exc)
         return None
+
+
+def verify_archive_entry(entry_dir: Path) -> dict[str, Any]:
+    """Verify the integrity of a counter-archive entry.
+
+    Returns a result dict:
+        valid        -- True if all checks pass
+        checks       -- list of {name, passed, detail} dicts
+        entry_dir    -- str path of the checked entry
+    """
+    checks: list[dict[str, Any]] = []
+
+    def _check(name: str, passed: bool, detail: str = "") -> None:
+        checks.append({"name": name, "passed": passed, "detail": detail})
+
+    # 1. Required files present
+    manifest_path = entry_dir / "manifest.json"
+    _check("manifest_exists", manifest_path.exists())
+    if not manifest_path.exists():
+        return {"valid": False, "checks": checks, "entry_dir": str(entry_dir)}
+
+    findings_path = entry_dir / "findings.json"
+    _check("findings_exists", findings_path.exists())
+
+    # 2. Manifest is valid JSON
+    try:
+        manifest_text = manifest_path.read_text(encoding="utf-8")
+        manifest = json.loads(manifest_text)
+        _check("manifest_json_valid", True)
+    except Exception as exc:  # noqa: BLE001
+        _check("manifest_json_valid", False, str(exc))
+        return {"valid": False, "checks": checks, "entry_dir": str(entry_dir)}
+
+    # 3. Original file SHA-256 matches manifest
+    recorded_sha = manifest.get("sha256", "")
+    ext = Path(manifest.get("source_filename", "x.bin")).suffix or ".bin"
+    original_path = entry_dir / f"original{ext}"
+    if original_path.exists():
+        import hashlib
+
+        actual_sha = hashlib.sha256(original_path.read_bytes()).hexdigest()
+        sha_ok = actual_sha == recorded_sha
+        _check(
+            "sha256_matches",
+            sha_ok,
+            f"recorded={recorded_sha[:16]} actual={actual_sha[:16]}",
+        )
+    else:
+        _check("sha256_matches", False, f"original{ext} not found")
+
+    # 4. Detached signature verification (optional -- only when .sig file present)
+    sig_path = entry_dir / "manifest.json.sig"
+    if sig_path.exists():
+        try:
+            from oraculus_di_auditor.legal.saber.signing import (  # noqa: PLC0415
+                HybridSignature,
+                VerifyKey,
+            )
+
+            sig_dict = json.loads(sig_path.read_text(encoding="utf-8"))
+            sig = HybridSignature.from_dict(sig_dict)
+            vk = VerifyKey.load(Path("~/.odia/saber/signing.key").expanduser())
+            sig_ok = vk.verify(manifest_text.encode("utf-8"), sig)
+            _check("signature_valid", sig_ok, f"algorithm={sig.algorithm}")
+        except FileNotFoundError:
+            _check("signature_valid", False, "public key not found at default path")
+        except Exception as exc:  # noqa: BLE001
+            _check("signature_valid", False, str(exc))
+    else:
+        _check("signature_present", False, "manifest.json.sig not written (unsigned)")
+
+    all_passed = all(c["passed"] for c in checks)
+    return {"valid": all_passed, "checks": checks, "entry_dir": str(entry_dir)}
