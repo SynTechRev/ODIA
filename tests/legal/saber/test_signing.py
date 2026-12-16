@@ -119,8 +119,8 @@ def test_ml_dsa_upgrade_roundtrip(tmp_path):
     ed_key.save(key_dir)
     assert not (key_dir / "ml_dsa.bin").exists()
 
-    # Simulate what saber_upgrade_key.py does
-    ml = oqs.Signature("ML-DSA-65")
+    # Simulate what saber_upgrade_key_87.py does
+    ml = oqs.Signature("ML-DSA-87")
     ml_pub: bytes = ml.generate_keypair()
     (key_dir / "ml_dsa.bin").write_bytes(ml.secret_key)
     pub = json.loads((key_dir / "public.json").read_text(encoding="utf-8"))

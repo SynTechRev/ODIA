@@ -86,12 +86,12 @@ ocr = [
 legal = [
     "networkx>=3.0",
 ]
-# S.A.B.E.R. post-quantum optional dependency (ELECT-4 Pillar 4 ML-DSA-65)
+# S.A.B.E.R. post-quantum optional dependency (Phase 2 M1 -- ML-DSA-87)
 # Install with: pip install "odia[saber-pq]"
-# Enables FIPS 204 / ML-DSA-65 secondary signing alongside Ed25519 primary.
+# Enables FIPS 204 NIST Level 5 / ML-DSA-87 secondary signing alongside Ed25519 primary.
 # Ed25519-only mode is fully functional without this extra.
 saber-pq = [
-    "liboqs-python>=0.9.0",
+    "liboqs-python>=0.16.0",
 ]
 
 [tool.setuptools.packages.find]

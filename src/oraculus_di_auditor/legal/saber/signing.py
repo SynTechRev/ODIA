@@ -1,7 +1,11 @@
 """S.A.B.E.R. Pillar 4 -- Crypto-agile hybrid signature framework.
 
 Primary primitive:   Ed25519 (PyCA cryptography -- always available via python-jose dep)
-Secondary primitive: ML-DSA-65 (liboqs-python -- optional, FIPS 204 / CRYSTALS-Dilithium)
+Secondary primitive: ML-DSA-87 (liboqs-python -- optional, FIPS 204 NIST Level 5)
+
+Phase 2 M1 upgrade (2026-12-15): ML-DSA-65 -> ML-DSA-87.
+ML-DSA-87 provides NIST security level 5 (256-bit post-quantum), the highest
+available parameter set, appropriate for long-term evidence preservation.
 
 A HybridSignature carries both components when liboqs is present.
 Either component alone is sufficient for verification; both must be valid
@@ -20,7 +24,7 @@ Usage:
 Key directory layout (written by .save()):
     <key_dir>/
         ed25519.pem     -- PKCS8 PEM, Ed25519 private key
-        ml_dsa.bin      -- Raw ML-DSA-65 secret key (omitted when liboqs absent)
+        ml_dsa.bin      -- Raw ML-DSA-87 secret key (omitted when liboqs absent)
         public.json     -- Public key bundle; distribute to verifiers
 """
 
@@ -50,17 +54,17 @@ try:
     import oqs  # liboqs-python
 
     _ML_DSA_AVAILABLE = True
-    _ML_DSA_ALG = "ML-DSA-65"
+    _ML_DSA_ALG = "ML-DSA-87"
 except ImportError:
     oqs = None  # type: ignore[assignment]
     _ML_DSA_AVAILABLE = False
     _ML_DSA_ALG = None
     logger.debug(
         "liboqs-python not installed; S.A.B.E.R. signing operates Ed25519-only. "
-        "To enable post-quantum ML-DSA-65: pip install liboqs-python"
+        "To enable post-quantum ML-DSA-87: pip install liboqs-python"
     )
 
-_ALGORITHM_HYBRID = "ed25519+ml-dsa-65"
+_ALGORITHM_HYBRID = "ed25519+ml-dsa-87"
 _ALGORITHM_ED25519_ONLY = "ed25519"
 
 
