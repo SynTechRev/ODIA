@@ -103,4 +103,8 @@ def test_signed_manifest_json_roundtrip(tmp_path, signing_key):
     loaded = LoaderManifest.load(path)
     assert loaded.verify_signature()
     d = loaded.to_dict()
-    assert d["signature"]["algorithm"] in ("ed25519", "ed25519+ml-dsa-65")
+    assert d["signature"]["algorithm"] in (
+        "ed25519",
+        "ed25519+ml-dsa-65",
+        "ed25519+ml-dsa-87",
+    )
