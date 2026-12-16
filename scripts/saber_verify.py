@@ -49,7 +49,7 @@ def _sign_checkpoint(cp_path: Path, root_hash: str) -> None:
         print(f"         Signed with: {sig.algorithm}")
         print(f"         Ed25519:     {sig.ed25519_sig.hex()[:32]}...")
         if sig.ml_dsa_sig:
-            print(f"         ML-DSA-65:   {sig.ml_dsa_sig.hex()[:32]}...")
+            print(f"         ML-DSA:      {sig.ml_dsa_sig.hex()[:32]}...")
     except FileNotFoundError:
         print(
             "  [WARN] No signing key found; checkpoint unsigned. "

@@ -328,6 +328,11 @@ def _persist_tier1_result(
     filename: str,
     jurisdiction_id: str | None,
     result: dict[str, Any],
+    *,
+    file_bytes: bytes = b"",
+    matter_id: str | None = None,
+    portal_url: str | None = None,
+    corpus_path: str | None = None,
 ) -> None:
     """Best-effort persistence of a successful Tier 1 pipeline run.
 
@@ -405,6 +410,26 @@ def _persist_tier1_result(
             session.commit()
     except Exception as exc:  # noqa: BLE001 — persistence is a nice-to-have
         logger.warning("tier1 persistence failed for sha256=%s: %s", sha256[:16], exc)
+
+    # Counter-archive: write original file + manifest + findings to
+    # data/archive/{jurisdiction}/{date}/{sha256[:12]}/. Best-effort.
+    try:
+        from oraculus_di_auditor.ingestion.archive import write_archive_entry
+
+        _pass = (result.get("findings") or {}).get("metadata", {}).get("audit_pass", 1)
+        write_archive_entry(
+            file_bytes=file_bytes,
+            filename=filename,
+            jurisdiction=jurisdiction_id,
+            sha256=sha256,
+            findings=result.get("findings") or {},
+            matter_id=matter_id,
+            portal_url=portal_url,
+            corpus_path=corpus_path,
+            audit_pass=_pass if isinstance(_pass, int) else 1,
+        )
+    except Exception as exc:  # noqa: BLE001
+        logger.debug("counter-archive skipped: %s", exc)
 
 
 def _record_webhook_call(
@@ -570,6 +595,7 @@ def register_webhook_routes(app: Any) -> None:
             filename=file.filename or "unknown",
             jurisdiction_id=jurisdiction_id,
             result=result,
+            file_bytes=data,
         )
         return {"status": "ok", "already_seen": False, **result}
 
@@ -736,6 +762,9 @@ def register_webhook_routes(app: Any) -> None:
             filename=filename,
             jurisdiction_id=jurisdiction_id,
             result=result,
+            file_bytes=file_bytes,
+            portal_url=url,
+            corpus_path=None,
         )
         return {
             "status": "ok",
@@ -1280,6 +1309,9 @@ def _run_scrape_job_background(
         filename=filename,
         jurisdiction_id=jurisdiction_id,
         result=result,
+        file_bytes=file_bytes,
+        portal_url=url,
+        corpus_path=None,
     )
 
     state["status"] = "completed"

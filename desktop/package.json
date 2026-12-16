@@ -31,6 +31,9 @@
     "jest": "^30.2.0",
     "@testing-library/jest-dom": "^6.9.1"
   },
+  "overrides": {
+    "semver": "7.8.6"
+  },
   "build": {
     "appId": "com.syntechrev.odia",
     "productName": "ODIA",
