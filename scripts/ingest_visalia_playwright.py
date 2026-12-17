@@ -50,7 +50,8 @@ CIVICPLUS_SEARCH_URL = (
     "?term=&CIDs=all&startDate=&endDate=&dateRange=&dateSelector="
 )
 VIEWFILE_PREFIX = "https://www.visalia.gov"
-WEBHOOK_URL = "http://127.0.0.1:8000/api/v1/ingest/webhook"
+WEBHOOK_URL = "http://127.0.0.1:8000/api/v1/webhook/ingest-and-analyze"
+WEBHOOK_HEADER = "x-odia-webhook-token"
 JURISDICTION = "visalia"
 SCRATCHPAD = Path(REPO_ROOT / "cache" / "visalia_playwright")
 USER_AGENT = (
@@ -58,6 +59,19 @@ USER_AGENT = (
     "AppleWebKit/537.36 (KHTML, like Gecko) "
     "Chrome/131.0.0.0 Safari/537.36"
 )
+
+
+def _load_webhook_token() -> str | None:
+    env_val = __import__("os").environ.get("ODIA_WEBHOOK_TOKEN", "").strip()
+    if env_val:
+        return env_val
+    token_file = (
+        Path(__import__("os").path.expandvars(r"%APPDATA%")) / "ODIA" / "webhook_token"
+    )
+    if token_file.exists():
+        val = token_file.read_text(encoding="utf-8").strip()
+        return val or None
+    return None
 
 
 def _extract_viewfile_links(page) -> list[str]:
@@ -93,12 +107,15 @@ def _post_to_webhook(pdf_path: Path, source_url: str, dry_run: bool) -> dict:
     if dry_run:
         logger.info("[dry-run] Would POST %s", pdf_path.name)
         return {"dry_run": True}
+    token = _load_webhook_token()
+    headers = {WEBHOOK_HEADER: token} if token else {}
     try:
         with open(pdf_path, "rb") as f:
             resp = requests.post(
                 WEBHOOK_URL,
                 files={"file": (pdf_path.name, f, "application/pdf")},
-                data={"jurisdiction": JURISDICTION, "source_url": source_url},
+                data={"jurisdiction_id": JURISDICTION, "source_url": source_url},
+                headers=headers,
                 timeout=120,
             )
         return resp.json()
@@ -149,10 +166,13 @@ def run(dry_run: bool = False, limit: int | None = None, headless: bool = True) 
         result = _post_to_webhook(pdf_path, url, dry_run)
         if result.get("already_seen"):
             seen += 1
-        elif result.get("dry_run") or result.get("document_id"):
+        elif (
+            result.get("dry_run") or result.get("document_id") or result.get("document")
+        ):
             new += 1
         else:
             errors += 1
+            logger.warning("Unexpected webhook response for %s: %s", url, result)
 
         time.sleep(0.5)
 
