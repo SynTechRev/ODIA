@@ -23,6 +23,7 @@ from oraculus_di_auditor.agents.raia_v0 import (
     _extract_citations,
     _parse_analyze_response,
     _parse_deepen_response,
+    _repair_citations,
     analyze_node,
     cross_reference_node,
     deepen_node,
@@ -472,3 +473,78 @@ def test_hybrid_retriever_integration() -> None:
     assert result["halt_reason"] in {"verify_passed", "max_iterations"}
     assert len(result["trace"]) >= 5
     assert len(result["citation_pool"]) > 0
+
+
+# ---------------------------------------------------------------------------
+# Unit tests: _repair_citations (citation format repair layer)
+# ---------------------------------------------------------------------------
+
+_REAL_ID = "a" * 64
+_NEAR_ID = "a" * 63 + "b"  # 1 char diff from _REAL_ID -> ratio ~0.984
+_FAR_ID = "b" * 64  # completely different -> ratio 0.0
+
+
+def test_repair_citations_format_normalization() -> None:
+    text = f"Finding references [doc_id:{_REAL_ID}] from corpus."
+    result = _repair_citations(text, {_REAL_ID})
+    assert f"(doc_id:{_REAL_ID})" in result
+    assert "[doc_id:" not in result
+
+
+def test_repair_citations_already_valid_unchanged() -> None:
+    text = f"Finding (doc_id:{_REAL_ID}) confirmed."
+    result = _repair_citations(text, {_REAL_ID})
+    assert result == text
+
+
+def test_repair_citations_fuzzy_match_near_id() -> None:
+    text = f"Finding (doc_id:{_NEAR_ID}) from corpus."
+    result = _repair_citations(text, {_REAL_ID})
+    assert f"(doc_id:{_REAL_ID})" in result
+    assert _NEAR_ID not in result
+
+
+def test_repair_citations_no_match_below_threshold_unchanged() -> None:
+    text = f"Finding (doc_id:{_FAR_ID}) from corpus."
+    result = _repair_citations(text, {_REAL_ID})
+    assert f"(doc_id:{_FAR_ID})" in result
+
+
+def test_repair_citations_empty_retrieved_ids_passthrough() -> None:
+    text = f"[doc_id:{_REAL_ID}] observed."
+    result = _repair_citations(text, set())
+    assert f"(doc_id:{_REAL_ID})" in result
+    assert "[doc_id:" not in result
+
+
+def test_repair_citations_multiple_ids_mixed() -> None:
+    valid_id = "c" * 64
+    near_valid = "c" * 63 + "d"
+    far_id = "e" * 64
+    text = (
+        f"See [doc_id:{valid_id}] and "
+        f"(doc_id:{near_valid}) and "
+        f"(doc_id:{far_id})."
+    )
+    retrieved = {valid_id}
+    result = _repair_citations(text, retrieved)
+    assert f"(doc_id:{valid_id})" in result
+    assert f"(doc_id:{far_id})" in result
+    assert "[doc_id:" not in result
+
+
+def test_deepen_node_applies_repair(monkeypatch: pytest.MonkeyPatch) -> None:
+    real_id = "d" * 64
+    near_id = "d" * 63 + "e"
+    provider = _MockProvider([f"Finding references [doc_id:{near_id}] confirmed."])
+    state = _empty_state(
+        sub_questions=["What patterns exist?"],
+        analytical_angle="Audit lens",
+        retrieved_passages=[
+            {"document_id": real_id, "title": "Doc", "score": 1.0, "findings": []}
+        ],
+        citation_pool=[real_id],
+    )
+    result = deepen_node(state, provider)
+    assert f"(doc_id:{real_id})" in result["deepened_findings"]
+    assert "[doc_id:" not in result["deepened_findings"]

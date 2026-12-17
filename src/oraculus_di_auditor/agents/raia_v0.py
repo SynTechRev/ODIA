@@ -16,6 +16,7 @@ sub-question decomposition.
 
 from __future__ import annotations
 
+import difflib
 import logging
 import re
 from typing import Any, Literal, TypedDict
@@ -197,6 +198,42 @@ def _extract_citations(text: str) -> list[str]:
     return list(seen)
 
 
+_BRACKET_DOC_RE = re.compile(r"\[doc_id:([0-9a-fA-F\-]+)\]")
+_PAREN_DOC_RE = re.compile(r"\(doc_id:([0-9a-fA-F\-]{10,})\)")
+_REPAIR_THRESHOLD = 0.85
+
+
+def _repair_citations(text: str, retrieved_doc_ids: set[str]) -> str:
+    """Normalize citation format and fuzzy-repair doc_id miscopies.
+
+    Pass 1: convert [doc_id:X] (square-bracket passage-listing format used by
+    pre-DPO models) to (doc_id:X).
+    Pass 2: for each (doc_id:X) where X is not in the corpus, attempt a
+    fuzzy-match against retrieved_doc_ids using SequenceMatcher; replace when
+    similarity >= _REPAIR_THRESHOLD (0.85).  IDs that neither parse nor fuzzy-
+    match are left unchanged so the verifier can still produce a reflection.
+    """
+    # Pass 1: format normalization
+    text = _BRACKET_DOC_RE.sub(r"(doc_id:\1)", text)
+
+    if not retrieved_doc_ids:
+        return text
+
+    def _repair_match(m: re.Match) -> str:  # type: ignore[type-arg]
+        cited = m.group(1)
+        if cited in retrieved_doc_ids:
+            return m.group(0)
+        best_id = max(
+            retrieved_doc_ids,
+            key=lambda d: difflib.SequenceMatcher(None, cited, d).ratio(),
+        )
+        if difflib.SequenceMatcher(None, cited, best_id).ratio() >= _REPAIR_THRESHOLD:
+            return f"(doc_id:{best_id})"
+        return m.group(0)
+
+    return _PAREN_DOC_RE.sub(_repair_match, text)
+
+
 def _build_verify_notes(
     validity: dict[str, bool],
     all_valid: bool,
@@ -284,6 +321,8 @@ def deepen_node(state: RAIAState, provider: BaseLLMProvider) -> RAIAState:
         prompt=prompt, context="", max_tokens=1024, system_prompt=_RAIA_SYSTEM_PROMPT
     )
     findings, confidence = _parse_deepen_response(response)
+    retrieved_ids: set[str] = set(state.get("citation_pool") or [])
+    findings = _repair_citations(findings, retrieved_ids)
     state["deepened_findings"] = findings
     state["confidence"] = confidence
     state["trace"].append(
