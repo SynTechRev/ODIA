@@ -54,7 +54,8 @@ TULARE_AGENDAS_URL = (
     "agendas-staff-reports-minutes-audio-listing/-toggle-allpast"
 )
 TULARE_BASE = "https://www.tulare.ca.gov"
-WEBHOOK_URL = "http://127.0.0.1:8000/api/v1/ingest/webhook"
+WEBHOOK_URL = "http://127.0.0.1:8000/api/v1/webhook/ingest-and-analyze"
+WEBHOOK_HEADER = "x-odia-webhook-token"
 JURISDICTION = "tulare"
 SCRATCHPAD = Path(REPO_ROOT / "cache" / "tulare_playwright")
 USER_AGENT = (
@@ -62,6 +63,20 @@ USER_AGENT = (
     "AppleWebKit/537.36 (KHTML, like Gecko) "
     "Chrome/131.0.0.0 Safari/537.36"
 )
+
+
+def _load_webhook_token() -> str | None:
+    env_val = __import__("os").environ.get("ODIA_WEBHOOK_TOKEN", "").strip()
+    if env_val:
+        return env_val
+    token_file = (
+        Path(__import__("os").path.expandvars(r"%APPDATA%")) / "ODIA" / "webhook_token"
+    )
+    if token_file.exists():
+        val = token_file.read_text(encoding="utf-8").strip()
+        return val or None
+    return None
+
 
 _PDF_PATTERN = re.compile(r'href=["\']([^"\']+\.pdf[^"\']*)["\']', re.IGNORECASE)
 _DOC_EXTENSIONS = (".pdf", ".doc", ".docx")
@@ -106,6 +121,8 @@ def _post_to_webhook(file_path: Path, source_url: str, dry_run: bool) -> dict:
     if dry_run:
         logger.info("[dry-run] Would POST %s", file_path.name)
         return {"dry_run": True}
+    token = _load_webhook_token()
+    headers = {WEBHOOK_HEADER: token} if token else {}
     try:
         mime = (
             "application/pdf"
@@ -116,7 +133,8 @@ def _post_to_webhook(file_path: Path, source_url: str, dry_run: bool) -> dict:
             resp = requests.post(
                 WEBHOOK_URL,
                 files={"file": (file_path.name, f, mime)},
-                data={"jurisdiction": JURISDICTION, "source_url": source_url},
+                data={"jurisdiction_id": JURISDICTION, "source_url": source_url},
+                headers=headers,
                 timeout=120,
             )
         return resp.json()
@@ -194,10 +212,13 @@ def run(dry_run: bool = False, limit: int | None = None, headless: bool = True) 
         result = _post_to_webhook(file_path, url, dry_run)
         if result.get("already_seen"):
             seen += 1
-        elif result.get("dry_run") or result.get("document_id"):
+        elif (
+            result.get("dry_run") or result.get("document_id") or result.get("document")
+        ):
             new += 1
         else:
             errors += 1
+            logger.warning("Unexpected webhook response for %s: %s", url, result)
 
         time.sleep(0.5)
 
