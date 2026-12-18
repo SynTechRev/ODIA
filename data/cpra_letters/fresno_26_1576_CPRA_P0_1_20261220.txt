@@ -1,0 +1,199 @@
+December 20, 2026
+
+City Clerk
+City of Fresno
+2600 Fresno Street
+Fresno, CA 93721
+
+Submitted via: City of Fresno Public Records Portal
+              (https://www.fresno.gov/city-clerk/public-records/)
+              AND certified mail, return receipt requested
+
+Re: California Public Records Act Request -- Legislation 26-1576 (Axon Enterprise /
+    Mark43 Public Safety) -- Complete Legislative Record, Procurement Documentation,
+    Grant Compliance, and Vendor Compliance Inquiry
+    Gov. Code sections 7920.000 et seq.
+
+Dear City Clerk:
+
+Pursuant to the California Public Records Act (CPRA), as recodified at Government
+Code sections 7920.000 et seq., I respectfully request the following public records.
+These requests arise from the City of Fresno City Council's December 3, 2026 vote
+(7-0, full council present) approving Legislation 26-1576, authorizing a five-year
+public safety technology procurement.
+
+I request that the City respond within ten (10) business days as required by
+Government Code section 7922.535.
+
+================================================================================
+REQUEST 1 -- COMPLETE LEGISLATIVE RECORD FOR LEGISLATION 26-1576
+================================================================================
+
+The City Council approved Legislation 26-1576 on December 3, 2026, authorizing
+procurement of public safety technology from Axon Enterprise, Inc. and Mark43
+Public Safety, Inc.
+
+Please provide:
+
+  1a. The complete agenda packet for the December 3, 2026 City Council meeting,
+      including all staff reports, attachments, exhibits, and supporting materials
+      for Legislation 26-1576.
+
+  1b. All 170 or more public comments received in connection with Legislation
+      26-1576, in unredacted form or with any applicable CPRA exemptions identified
+      and redacted in accordance with Government Code section 7922.000 et seq.
+
+  1c. All written correspondence, emails, letters, or communications from members
+      of the public, advocacy organizations, or other stakeholders submitted to the
+      City Clerk, City Manager, City Council members, or any City department
+      regarding Legislation 26-1576, from September 1, 2026 through the date of
+      this request.
+
+  1d. All minutes, verbatim transcripts, or audio-visual recordings of the
+      December 3, 2026 City Council meeting, including public comment period.
+
+================================================================================
+REQUEST 2 -- AXON ENTERPRISE PURCHASING AGREEMENT AND SOURCEWELL DOCUMENTATION
+================================================================================
+
+Legislation 26-1576 authorized a contract with Axon Enterprise, Inc. with a total
+five-year value of $26,641,307.57 (FY27 through FY31), pursuant to a Sourcewell
+cooperative purchasing agreement.
+
+Please provide:
+
+  2a. The complete executed contract, master services agreement, or purchasing
+      agreement between the City of Fresno (including the Fresno Police Department)
+      and Axon Enterprise, Inc., including all exhibits, schedules, statements of
+      work, and amendments, as authorized by Legislation 26-1576.
+
+  2b. All Sourcewell cooperative purchasing documentation relied upon to authorize
+      the Axon procurement under Legislation 26-1576, including the Sourcewell
+      master contract (including the cooperative purchasing agreement number and
+      expiration date), cooperative purchasing authorization form, and any City
+      determination that use of the cooperative purchasing arrangement was compliant
+      with the City's Local Preference Ordinance or any applicable exemption.
+
+  2c. All documents reflecting the technology scope authorized under Legislation
+      26-1576 for Axon Enterprise, including but not limited to documentation
+      covering: Automated License Plate Reader (ALPR) cameras (88 solar-powered
+      units), Body Worn Cameras (Axon Body 4, 800 units), Tasers (Taser 10, 800
+      units), Skydio Drone as First Responder (DFR), FUSUS Real-Time Intelligence
+      Center (RTIC), Axon AI Era Bundle, Prepared 911, and the Retail Crime Hub
+      (Auror platform).
+
+  2d. All procurement solicitation documents, sole-source determinations, bid
+      waivers, or competitive process records associated with the Axon Enterprise
+      procurement authorized under Legislation 26-1576.
+
+================================================================================
+REQUEST 3 -- MARK43 PUBLIC SAFETY PURCHASING AGREEMENT
+================================================================================
+
+Legislation 26-1576 authorized a contract with Mark43 Public Safety, Inc. with a
+total five-year value of $3,364,781.00 (FY27 through FY31).
+
+Please provide:
+
+  3a. The complete executed contract, master services agreement, or purchasing
+      agreement between the City of Fresno and Mark43 Public Safety, Inc.,
+      including all exhibits, schedules, and amendments, as authorized by
+      Legislation 26-1576.
+
+  3b. All procurement solicitation documents, cooperative purchasing agreements,
+      sole-source determinations, or competitive process records associated with
+      the Mark43 procurement authorized under Legislation 26-1576.
+
+  3c. All documents reflecting the technology scope authorized under Legislation
+      26-1576 for Mark43, including Computer-Aided Dispatch (CAD) system
+      specifications, data migration plans, and integration documentation.
+
+================================================================================
+REQUEST 4 -- GRANT FUNDING AND BUDGET DOCUMENTATION
+================================================================================
+
+Staff reports for Legislation 26-1576 reference a Selective Law Enforcement
+Support Act (SLESA) grant draw of $353,000 per year (Year 1 through Year 5),
+with the General Fund absorbing the balance of the five-year cost.
+
+Please provide:
+
+  4a. All SLESA grant award documentation, grant agreements, and applicable
+      grant conditions authorizing the $353,000 annual draw referenced in
+      Legislation 26-1576 staff materials.
+
+  4b. All FY2026-2027 (FY27) budget documents, budget amendments, fiscal
+      analyses, or fiscal impact statements prepared in connection with
+      Legislation 26-1576, reflecting how the $353,000 SLESA annual draw was
+      incorporated into the City's budget.
+
+  4c. Any documents reflecting compliance with SLESA grant special conditions,
+      including any JAG (Edward Byrne Memorial Justice Assistance Grant) anti-
+      supplanting requirements applicable to the SLESA-funded portion of the
+      Legislation 26-1576 procurement.
+
+  4d. Any CEQA documentation prepared in connection with Legislation 26-1576,
+      including the basis for any Section 15378 "non-project" exemption claim
+      reflected in the staff report.
+
+================================================================================
+REQUEST 5 -- SURVEILLANCE TECHNOLOGY COMPLIANCE DOCUMENTATION
+================================================================================
+
+California law imposes compliance requirements for ALPR systems (Civil Code
+sections 1798.90.5 et seq., as amended by SB 524 (Stats. 2023, ch. 833)) and for
+AI-powered tools deployed by law enforcement. The Axon technology scope authorized
+under Legislation 26-1576 includes ALPR cameras, body-worn cameras with AI features,
+and AI-assisted tools.
+
+Please provide:
+
+  5a. The City's current ALPR usage and privacy policy required by Civil Code
+      section 1798.90.5, including any version history, adoption resolutions, and
+      the date the policy was last reviewed or updated.
+
+  5b. All SB 524 AI-transparency impact assessments (or equivalent documentation)
+      prepared in connection with any ALPR system, body-worn camera AI feature,
+      or AI-assisted tool authorized or procured under Legislation 26-1576.
+
+  5c. All AB 481 (Stats. 2021, ch. 191) annual reports to the City Council
+      covering any surveillance technology that is part of the Legislation
+      26-1576 procurement scope, for the period 2021 through the date of
+      this request.
+
+  5d. Any Cybersecurity and Infrastructure Security Agency (CISA) National
+      Security Agreement (CNSA 2.0) compliance documentation, vendor
+      representations, or certifications submitted to or received by the
+      City in connection with the Axon Enterprise or Mark43 Public Safety
+      procurement authorized under Legislation 26-1576.
+
+  5e. Any documentation reflecting whether Axon Enterprise or Mark43 Public
+      Safety has provided the City with representations or certifications
+      regarding compliance with the CNSA 2.0 Acquisition Policy (November
+      2022, NSM-10 implementation) for cryptographic algorithms in products
+      delivered under or contemplated by Legislation 26-1576.
+
+================================================================================
+FORMAT AND RESPONSE
+================================================================================
+
+I request records in electronic format (PDF) where available, delivered to the
+email address provided with this submission.
+
+If any portion of a responsive record is withheld, please identify each withheld
+document, the specific exemption claimed, and the basis for the claim, as required
+by Government Code section 7922.000 et seq.
+
+If the City requires clarification to process this request, please contact me
+promptly to avoid any delay in the response period.
+
+Thank you for your assistance.
+
+Respectfully,
+
+M.A.R.S.
+In Propria Persona, All Rights Reserved, Without Prejudice
+
+December 20, 2026
+
+Enclosures: None
