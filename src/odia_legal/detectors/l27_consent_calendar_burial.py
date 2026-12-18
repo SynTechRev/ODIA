@@ -1,9 +1,11 @@
-"""L-27 Consent Calendar Burial detector.
+"""L-27 SB 1421 Disclosure Pattern detector.
 
 Detects the governance asymmetry pattern of placing surveillance-related contracts,
 policy adoptions, and vendor awards on a consent calendar without individual-item
-deliberation, in potential violation of Brown Act action-item requirements and
-AB 481 surveillance technology governance obligations.
+deliberation, in potential violation of Brown Act action-item requirements,
+AB 481 surveillance technology governance obligations, and the SB 1421 (Pen. Code
+ss 832.7) mandate that peace officer records subject to public disclosure are not
+concealed or obfuscated through consent-calendar placement or attachment suppression.
 
 Alert #451 (Legistar agenda archive) is the primary corpus substrate.
 

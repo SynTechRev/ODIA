@@ -1,4 +1,4 @@
-"""L-28 Vendor Substitution Pattern detector.
+"""L-28 Vendor Substitution Anomaly detector.
 
 Detects the governance gap created when a surveillance vendor is cancelled and
 replaced by a different vendor whose technology preserves the identical capability.

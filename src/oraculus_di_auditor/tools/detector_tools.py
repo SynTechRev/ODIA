@@ -376,18 +376,21 @@ def run_l13_post_admission_non_action(doc_context_json: str) -> str:
 
 
 # ---------------------------------------------------------------------------
-# @tool wrappers -- Foothold Wave 1 family L-27 through L-28 (B-16-equivalent cleared)
+# @tool wrappers -- SB 1421 Disclosure Pattern (L-27) and Vendor Substitution Anomaly (L-28)
 # ---------------------------------------------------------------------------
 
 
 @tool(
     description=(
-        "Run L-27 Consent Calendar Burial: detect surveillance-contract governance asymmetry "
+        "Run L-27 SB 1421 Disclosure Pattern: detect surveillance-contract governance asymmetry "
         "where ALPR, BWC, or vendor contracts are placed on a consent calendar without "
-        "individual-item deliberation, potentially violating Brown Act action-item requirements "
-        "and AB 481 surveillance technology governance obligations. Detects calendar placement "
-        "anomaly, attachment obfuscation, dollar threshold burial, surveillance policy adoption "
-        "by consent, and vendor MSA burial patterns." + _TOOL_DESCRIPTION_SUFFIX
+        "individual-item deliberation, potentially violating Brown Act action-item requirements, "
+        "AB 481 surveillance technology governance obligations, and the SB 1421 (Pen. Code "
+        "ss 832.7) mandate that peace officer records subject to public disclosure are not "
+        "concealed through consent-calendar placement or attachment suppression. Detects "
+        "calendar placement anomaly, attachment obfuscation, dollar threshold burial, "
+        "surveillance policy adoption by consent, and vendor MSA burial patterns."
+        + _TOOL_DESCRIPTION_SUFFIX
     )
 )
 def run_l27_consent_calendar_burial(doc_context_json: str) -> str:
@@ -396,7 +399,7 @@ def run_l27_consent_calendar_burial(doc_context_json: str) -> str:
 
 @tool(
     description=(
-        "Run L-28 Vendor Substitution Pattern: detect the governance gap created when a "
+        "Run L-28 Vendor Substitution Anomaly: detect the governance gap created when a "
         "surveillance vendor is cancelled and replaced by a different vendor whose technology "
         "preserves identical capability. Implements the Bartholomew v. Parking Concepts "
         "(118 Cal.App.5th 813 (2026)) statutory-tort liability theory that attaches to "

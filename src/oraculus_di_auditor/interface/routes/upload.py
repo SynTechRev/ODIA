@@ -177,7 +177,7 @@ def ingest_uploaded_file(path: Path) -> dict[str, Any]:
 
     elif ext == ".xml":
         try:
-            import xml.etree.ElementTree as ET  # noqa: N814
+            import xml.etree.ElementTree as ET  # noqa: N817
 
             tree = ET.parse(str(path))
             text = " ".join(
@@ -440,10 +440,30 @@ def _ocr_image(path: Path) -> tuple[str, str]:
     )
 
 
-def _flatten_findings(result: dict[str, Any], document_id: str) -> list[dict[str, Any]]:
-    """Flatten the nested findings dict from analyze_document into a flat list."""
+def _flatten_findings(
+    result: dict[str, Any],
+    document_id: str,
+    *,
+    source_filename: str | None = None,
+    matter_id: str | None = None,
+    legistar_file_num: str | None = None,
+) -> list[dict[str, Any]]:
+    """Flatten the nested findings dict from analyze_document into a flat list.
+
+    Chain-of-custody fields (source_filename, matter_id, legistar_file_num) are
+    attached to every finding when provided so downstream consumers can trace each
+    anomaly back to its originating Legistar matter or uploaded file.
+    """
     flat: list[dict[str, Any]] = []
     raw = result.get("anomalies", result.get("findings", []))
+
+    coc: dict[str, Any] = {}
+    if source_filename is not None:
+        coc["source_filename"] = source_filename
+    if matter_id is not None:
+        coc["matter_id"] = matter_id
+    if legistar_file_num is not None:
+        coc["legistar_file_num"] = legistar_file_num
 
     if isinstance(raw, dict):
         for detector, items in raw.items():
@@ -453,12 +473,14 @@ def _flatten_findings(result: dict[str, Any], document_id: str) -> list[dict[str
                         f = dict(item)
                         f.setdefault("layer", detector)
                         f["document_id"] = document_id
+                        f.update(coc)
                         flat.append(f)
     elif isinstance(raw, list):
         for item in raw:
             if isinstance(item, dict):
                 f = dict(item)
                 f["document_id"] = document_id
+                f.update(coc)
                 flat.append(f)
 
     return flat
@@ -673,7 +695,8 @@ def _execute_audit_job(
 
     def _update(patch: dict[str, Any]) -> None:
         with _STORE_LOCK:
-            _JOBS[job_id].update(patch)
+            if job_id in _JOBS:
+                _JOBS[job_id].update(patch)
 
     _update({"status": "running"})
     _record_mesh_job(job_id, len(file_ids), "executing")
@@ -710,7 +733,14 @@ def _execute_audit_job(
             path = Path(file_meta["path"])
             doc = ingest_uploaded_file(path)
             result = analyze_document(doc)
-            findings = _flatten_findings(result, doc["document_id"])
+            findings = _flatten_findings(
+                result,
+                doc["document_id"],
+                source_filename=file_meta.get("name"),
+                matter_id=doc.get("matter_id") or file_meta.get("matter_id"),
+                legistar_file_num=doc.get("legistar_file_num")
+                or file_meta.get("legistar_file_num"),
+            )
             all_findings.extend(findings)
             docs_processed += 1
 
@@ -1262,5 +1292,57 @@ def register_upload_routes(app: Any) -> None:
                 )
             },
         )
+
+    @router.get("/api/v1/matter/{matter_id}")
+    async def matter_findings(matter_id: str) -> dict[str, Any]:
+        """Return all findings linked to a Legistar matter ID.
+
+        Scans the in-memory job store first, then falls back to the DB so
+        findings from past server sessions remain discoverable. Chain-of-custody
+        fields (source_filename, legistar_file_num, matter_id) are included
+        when present on each finding.
+        """
+        hits: list[dict[str, Any]] = []
+
+        with _STORE_LOCK:
+            jobs_snapshot = list(_JOBS.values())
+
+        for job in jobs_snapshot:
+            if job.get("status") != "complete":
+                continue
+            for f in (job.get("results") or {}).get("findings", []):
+                if f.get("matter_id") == matter_id:
+                    hits.append(f)
+
+        if not hits:
+            try:
+                from oraculus_di_auditor.db import models as db_models
+                from oraculus_di_auditor.db.session import get_db
+
+                with get_db() as session:
+                    rows = (
+                        session.query(db_models.MeshExecutionJob)
+                        .filter(
+                            db_models.MeshExecutionJob.job_type == "audit",
+                            db_models.MeshExecutionJob.results_json.isnot(None),
+                        )
+                        .all()
+                    )
+                    for row in rows:
+                        try:
+                            r = json.loads(row.results_json or "{}")
+                            for f in r.get("findings", []):
+                                if f.get("matter_id") == matter_id:
+                                    hits.append(f)
+                        except Exception:
+                            continue
+            except Exception as exc:
+                logger.warning("DB matter lookup failed for %s: %s", matter_id, exc)
+
+        return {
+            "matter_id": matter_id,
+            "finding_count": len(hits),
+            "findings": hits,
+        }
 
     app.include_router(router)
