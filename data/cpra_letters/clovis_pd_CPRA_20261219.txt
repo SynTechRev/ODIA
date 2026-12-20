@@ -1,0 +1,168 @@
+December 19, 2026
+
+Records Division
+Clovis Police Department
+1233 Fifth Street
+Clovis, CA 93612
+
+Submitted via: Clovis Police Department Records Division (in person or mail); and
+City Clerk, City of Clovis, 1033 Fifth Street, Clovis, CA 93612
+
+Re: California Public Records Act Request -- Surveillance Technology Contracts,
+    SB 1421 Disclosure Documentation, and Cross-Jurisdictional Data-Sharing Records
+    Gov. Code §§ 7920.000 et seq.
+
+Dear Records Division:
+
+Pursuant to the California Public Records Act (CPRA), Government Code §§ 7920.000
+et seq., I respectfully request the following public records from the Clovis Police
+Department (CPD) and, where applicable, the City of Clovis. This request arises from
+a systematic review of publicly available government records across the Central San
+Joaquin Valley identifying surveillance technology deployments that lack required
+statutory compliance documentation under current California law.
+
+Clovis is the second-largest uncovered municipality in Fresno County and operates
+adjacent to the City of Fresno, whose corpus of 14,409 documents and 64,489 anomaly
+findings has identified regional Flock Safety ALPR network participation and Axon
+procurement patterns that cross municipal boundaries. The regional procurement
+environment for body-worn cameras, ALPR infrastructure, and public safety software
+in the Fresno-Clovis metro area is a primary analytical focus.
+
+────────────────────────────────────────────────────────────────────────────────
+REQUEST 1 -- ALPR DEPLOYMENT RECORDS AND FLOCK SAFETY CONTRACTS
+           (Civil Code §§ 1798.90.51 / 1798.90.55(b) / SB 524 / AB 481)
+────────────────────────────────────────────────────────────────────────────────
+
+Please provide:
+
+  1a. All contracts, purchase orders, amendments, sole-source justification
+      memoranda, and renewal options between CPD (or the City of Clovis on
+      CPD's behalf) and Flock Safety, LLC, for ALPR system procurement,
+      installation, maintenance, or data services, from January 1, 2018
+      through the date of this request.
+
+  1b. CPD's current ALPR usage and privacy policy required by Civil Code
+      § 1798.90.51, including the date of adoption, the date of most recent
+      update, and any public-facing posting location.
+
+  1c. The SB 524 (Stats. 2023, ch. 839) AI-transparency impact assessment, or
+      equivalent documentation, prepared before CPD deployed or accessed any
+      Flock Safety ALPR system or AI-assisted surveillance tool.
+
+  1d. CPD's AB 481 (Gov. Code § 7070 et seq.) Militarized Equipment Use Policy
+      as approved by the Clovis City Council, specifically identifying ALPR
+      systems as a covered technology category, along with the City Council
+      resolution adopting the policy.
+
+  1e. CPD's AB 481 annual reports for fiscal years 2022-23, 2023-24, 2024-25,
+      and 2025-26, together with any City Council resolutions ratifying them.
+
+  1f. All data-sharing agreements, network participation agreements, or
+      interoperability agreements authorizing CPD to share ALPR data with,
+      or access ALPR data from, any other agency -- including but not limited
+      to the Fresno Police Department, the Fresno County Sheriff's Office,
+      or any regional or statewide ALPR network administered by Flock Safety, LLC.
+
+────────────────────────────────────────────────────────────────────────────────
+REQUEST 2 -- AXON BODY-WORN CAMERA AND TASER CONTRACTS
+           (SB 1421 / Pen. Code § 832.7 / AB 481)
+────────────────────────────────────────────────────────────────────────────────
+
+Please provide:
+
+  2a. All contracts, purchase orders, amendments, sole-source justification
+      memoranda, and renewal options between CPD (or the City of Clovis) and
+      Axon Enterprise, Inc., for body-worn camera systems, Taser devices,
+      digital evidence management, or any AI-assisted component of the Axon
+      platform, from January 1, 2016 through the date of this request.
+
+  2b. CPD's body-worn camera policy, including the activation policy, review
+      policy, and public-disclosure policy, as currently in effect.
+
+  2c. CPD's SB 1421 (Pen. Code § 832.7) disclosure policy for mandatory
+      public disclosure following a critical incident, officer-involved
+      shooting, or sustained finding of dishonesty.
+
+  2d. All Sourcewell cooperative purchasing agreement documentation associated
+      with any Axon procurement, including the Sourcewell contract number and
+      any sole-source or cooperative purchasing justification memo.
+
+  2e. Any Axon Officer Safety Plan (OSP) contract, renewal option, or amendment
+      currently in effect, including the base term, renewal dates, and total
+      contract value.
+
+────────────────────────────────────────────────────────────────────────────────
+REQUEST 3 -- CONSENT CALENDAR SURVEILLANCE PROCUREMENT RECORDS
+           (Brown Act / Gov. Code §§ 54950 et seq. / L-27 Substrate)
+────────────────────────────────────────────────────────────────────────────────
+
+Please provide:
+
+  3a. All City Council agenda items, staff reports, and consent calendar items
+      approving, authorizing, or renewing any surveillance technology contract
+      (ALPR, body-worn cameras, drone, facial recognition, or gunshot detection)
+      from January 1, 2018 through the date of this request, including minutes
+      of the meeting at which each item was voted.
+
+  3b. Any staff report or policy determination regarding placement of
+      surveillance technology contracts on the consent calendar rather than
+      the regular agenda, including any internal policy on the dollar threshold
+      for consent calendar placement.
+
+────────────────────────────────────────────────────────────────────────────────
+REQUEST 4 -- JAG AND FEDERAL GRANT COMPLIANCE
+           (34 U.S.C. § 10152 / Special Condition 21)
+────────────────────────────────────────────────────────────────────────────────
+
+Please provide:
+
+  4a. All JAG award letters, sub-award agreements, and MOUs under which CPD
+      has received or administered JAG funds, from federal fiscal years 2006
+      through 2026.
+
+  4b. Any itemized equipment or technology lists submitted with JAG grant
+      applications or award certifications, including entries for ALPR systems,
+      body-worn cameras, or other surveillance technology.
+
+  4c. The anti-supplanting certification (Special Condition 21) submitted with
+      each CPD JAG award acceptance.
+
+────────────────────────────────────────────────────────────────────────────────
+FORMAT AND TIMELINE
+────────────────────────────────────────────────────────────────────────────────
+
+Please provide records in electronic format (PDF, XLSX, or searchable text) where
+available. Acknowledgment is required within 10 calendar days per Gov. Code
+§ 7922.535. Records may be provided on a rolling basis as they are identified.
+
+To the extent records are withheld, please provide a written index identifying
+each withheld record, the specific statutory exemption claimed, and the factual
+basis for the exemption per Gov. Code § 7923.000 et seq.
+
+If any fee estimate will exceed $50.00, please notify me before incurring costs.
+
+Sincerely,
+
+[REQUESTER NAME]
+[ADDRESS]
+[CITY, STATE ZIP]
+[EMAIL]
+[PHONE]
+
+────────────────────────────────────────────────────────────────────────────────
+DOCUMENT LOG (internal reference -- do not include in submission)
+  Generated:    2026-12-19
+  Framework:    Six-County Jurisdictional Expansion Framework V1.0 (Dec 19, 2026)
+  Tier:         Tier 1 (Clovis -- Fresno County; second-largest uncovered)
+  Population:   ~124,000 (Fresno County; adjacent to City of Fresno)
+  Agency:       Clovis Police Department (CPD) -- independent municipal force
+  Known Deployment: Known surveillance infrastructure; Fresno-Clovis regional
+                    Flock Safety network participation likely
+  Portal:       cityofclovis.com (CivicPlus likely; pending portal survey)
+  L-Detector:   l1_statutory_applicability, l2_procedural_compliance,
+                l5_federal_grant_compliance, l27_sb1421_disclosure_pattern,
+                l28_vendor_substitution_anomaly
+  Cross-reference: fresno (city) $1.5M Flock sole-source; regional network pattern
+  CPRA basis:   Gov. Code §§ 7920.000, 7922.535, 7923.000 et seq.
+  Tracking ID:  CPRA-CPD-TIER1-001
+────────────────────────────────────────────────────────────────────────────────

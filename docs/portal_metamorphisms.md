@@ -100,4 +100,139 @@ adopted or recommended.
 
 ---
 
-*Last updated: 2026-12-17*
+*Last updated: 2026-12-19*
+
+---
+
+## Six-County Expansion -- Tier 1 Pre-Retrieval Portal Survey
+
+Added Dec 19, 2026 per Six-County Jurisdictional Expansion Framework V1.0 Part IV.2.
+
+---
+
+## Bakersfield (City of Bakersfield / Bakersfield Police Department)
+
+| Field | Value |
+|---|---|
+| **County** | Kern |
+| **Population** | ~413,000 |
+| **Agency Type** | BPD (independent municipal police) |
+| **City Domain** | bakersfieldcity.us |
+| **Likely Portal Type** | Legistar (Granicus) -- large city; verify against cityofbakersfield.gov and bakersfieldcity.us agenda center |
+| **BPD Records Portal** | Separate subdomain or department page under bakersfieldcity.us; verify |
+| **CPRA Contact** | City Clerk's office, bakersfieldcity.us; verify current CPRA submission method |
+| **Known WAF / Bot-Protection** | Unknown; survey required |
+| **Known Surveillance Deployment** | Known Axon and Flock Safety deployment per Expansion Framework III.1 |
+| **Scraper Status** | Pre-survey; pending portal identification |
+| **Survey Date** | Dec 19, 2026 (stub) |
+| **Notes** | Largest uncovered municipality in operational scope. High JAG recipient probability. Sourcewell cooperative purchasing pattern likely for Axon/Flock contracts. |
+
+---
+
+## Clovis (City of Clovis / Clovis Police Department)
+
+| Field | Value |
+|---|---|
+| **County** | Fresno |
+| **Population** | ~124,000 |
+| **Agency Type** | CPD (independent municipal police) |
+| **City Domain** | cityofclovis.com |
+| **Likely Portal Type** | CivicPlus (AgendaCenter) or similar; adjacent Fresno County pattern suggests CivicPlus likely |
+| **CPD Records Portal** | Separate department page under cityofclovis.com; verify |
+| **CPRA Contact** | City Clerk's office, cityofclovis.com; verify |
+| **Known WAF / Bot-Protection** | Unknown; Cloudflare possible given regional pattern |
+| **Known Surveillance Deployment** | Known surveillance infrastructure per Expansion Framework III.1 |
+| **Scraper Status** | Pre-survey; use ingest_visalia_playwright.py as CivicPlus pattern template if confirmed |
+| **Survey Date** | Dec 19, 2026 (stub) |
+| **Notes** | Adjacent to Fresno; regional Flock Safety network likely extends to CPD. High cross-jurisdiction data-sharing pattern expected. |
+
+---
+
+## Merced (City of Merced / Merced Police Department)
+
+| Field | Value |
+|---|---|
+| **County** | Merced |
+| **Population** | ~89,000 |
+| **Agency Type** | MPD (independent municipal police) |
+| **City Domain** | cityofmerced.org |
+| **Likely Portal Type** | CivicPlus (AgendaCenter) or iCompass; verify |
+| **MPD Records Portal** | Separate department page under cityofmerced.org or merced.police.gov; verify |
+| **CPRA Contact** | City Clerk's office, cityofmerced.org; verify |
+| **Known WAF / Bot-Protection** | Unknown; survey required |
+| **Known Surveillance Deployment** | Already flagged in CPRA-06 through CPRA-14 batch; UC Merced UCPD adjacency introduces multi-agency pattern |
+| **Scraper Status** | Pre-survey; pending portal identification |
+| **Survey Date** | Dec 19, 2026 (stub) |
+| **Notes** | UC Merced campus produces three overlapping law-enforcement authorities (MPD, UCPD, County Sheriff). Livingston (Foster Farms adjacent) is Tier 2 within Merced County. |
+
+---
+
+## Hanford (City of Hanford / Hanford Police Department)
+
+| Field | Value |
+|---|---|
+| **County** | Kings |
+| **Population** | ~58,000 |
+| **Agency Type** | HPD (independent municipal police) |
+| **City Domain** | ci.hanford.ca.us |
+| **Likely Portal Type** | CivicPlus or self-hosted; smaller city; verify |
+| **HPD Records Portal** | Separate department page under ci.hanford.ca.us; verify |
+| **CPRA Contact** | City Clerk's office, ci.hanford.ca.us; verify |
+| **Known WAF / Bot-Protection** | Unknown; smaller city less likely to have enterprise WAF |
+| **Known Surveillance Deployment** | Kings County seat; prison-county dynamics (Corcoran, Avenal, Corcoran SATF); JAG grant participation likely |
+| **Scraper Status** | Pre-survey; pending portal identification |
+| **Survey Date** | Dec 19, 2026 (stub) |
+| **Notes** | NAS Lemoore adjacency (Connection 11 FOIA) makes Kings County a load-bearing analytical substrate. Lemoore PD is Tier 2 target within Kings County. |
+
+---
+
+## Delano (City of Delano / Delano Police Department)
+
+| Field | Value |
+|---|---|
+| **County** | Kern |
+| **Population** | ~52,000 |
+| **Agency Type** | DPD (independent municipal police) |
+| **City Domain** | cityofdelano.org |
+| **Likely Portal Type** | CivicPlus or self-hosted; verify |
+| **DPD Records Portal** | Separate department page under cityofdelano.org; verify |
+| **CPRA Contact** | City Clerk's office, cityofdelano.org; verify |
+| **Known WAF / Bot-Protection** | Unknown; smaller city; survey required |
+| **Known Surveillance Deployment** | Prison host city; agricultural labor concentration; California Correctional Institution adjacency creates federal-correctional overlay |
+| **Scraper Status** | Pre-survey; pending portal identification |
+| **Survey Date** | Dec 19, 2026 (stub) |
+| **Notes** | Delano is the United Farm Workers historical anchor city (Cesar Chavez movement). Agricultural labor concentration creates differential enforcement geography pattern of high analytical significance for Civil Rights Desert mapping. |
+
+---
+
+## Los Banos (City of Los Banos / Los Banos Police Department)
+
+| Field | Value |
+|---|---|
+| **County** | Merced |
+| **Population** | ~45,000 |
+| **Agency Type** | LBPD (independent municipal police) |
+| **City Domain** | losbanos.org |
+| **Likely Portal Type** | CivicPlus or self-hosted; verify |
+| **LBPD Records Portal** | Separate department page under losbanos.org; verify |
+| **CPRA Contact** | City Clerk's office, losbanos.org; verify |
+| **Known WAF / Bot-Protection** | Unknown; smaller city; survey required |
+| **Known Surveillance Deployment** | West-side Merced County anchor; San Luis Reservoir corridor; I-5 transit corridor increases ALPR deployment probability |
+| **Scraper Status** | Pre-survey; pending portal identification |
+| **Survey Date** | Dec 19, 2026 (stub) |
+| **Notes** | I-5 corridor position (between Bay Area and Southern California) creates elevated cross-agency ALPR data-sharing probability. |
+
+---
+
+## Tier 1 Portal Survey Summary
+
+| Jurisdiction | County | Domain | Likely Portal Type | Status |
+|---|---|---|---|---|
+| Bakersfield | Kern | bakersfieldcity.us | Legistar (verify) | Pre-survey |
+| Clovis | Fresno | cityofclovis.com | CivicPlus (verify) | Pre-survey |
+| Merced | Merced | cityofmerced.org | CivicPlus or iCompass (verify) | Pre-survey |
+| Hanford | Kings | ci.hanford.ca.us | CivicPlus or self-hosted (verify) | Pre-survey |
+| Delano | Kern | cityofdelano.org | CivicPlus or self-hosted (verify) | Pre-survey |
+| Los Banos | Merced | losbanos.org | CivicPlus or self-hosted (verify) | Pre-survey |
+
+**Next action:** Execute live portal survey for each domain (Step 1-6 of IV.2 protocol) before scraper development begins. Expected survey time: 1 to 2 hours total. Document findings by updating each entry above with verified portal type, URL pattern, WAF status, and known file naming conventions.

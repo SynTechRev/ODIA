@@ -3,7 +3,7 @@
 **Version** 3.9.2 / Post-odia-v4 Deployment / S.A.B.E.R. Phase 2 M1 Complete
 **Corpus (Dec 17 verified)** 282,051 findings / 84,943 docs / 17 jurisdictions
 **GCA Status** Filed 2026-10-29. 45-day gate: PASSED Dec 12/13, 2026
-**Report Date** 2026-12-17 (updated Dec 18, 2026)
+**Report Date** 2026-12-17 (updated Dec 19, 2026)
 **Active Model** odia-v4 (DPO, 70 pairs) -- odia-v3 to backup
 **Architect** MARS (Marco Anthony Ramon Sanchez)
 
@@ -125,6 +125,10 @@ Ordered by commit/completion date.
 | Dec 18 | P2.C: upload.py _update() race condition guarded | ODIA Core | 685aaf2 |
 | Dec 18 | L-7/L-8/L-9 confirmed Active in DETECTOR_TOOLS (were showing Pending in roadmap) | Detector | verified |
 | Dec 18 | B-17 COMPLETE: D-05 done Dec 17 + Connection 14 landed Dec 18 | Checkpoint | B-17 |
+| Dec 19 | Six-County Jurisdictional Expansion Framework V1.0 completed (Merced, Fresno, Tulare, Kern, Kings, Mariposa; 50-plus jurisdiction inventory; Tier 1-5 prioritization; retrieval strategy; engineering requirements) | Expansion | B-19 prep |
+| Dec 19 | B-19 through B-22 expansion checkpoints established; Tier 1 CPRA batch prep initiated (Bakersfield, Clovis, Merced, Hanford, Delano, Los Banos) | Expansion | B-19 |
+| Dec 19 | Tier 1 portal metamorphism survey stubs added to docs/portal_metamorphisms.md | Expansion | portal survey |
+| Dec 19 | Six Tier 1 CPRA letters drafted (Bakersfield, Clovis, Merced, Hanford, Delano, Los Banos) | CPRA | Tier 1 batch |
 
 ---
 
@@ -134,7 +138,7 @@ Concrete milestones per track across three checkpoints: January 15, 2027 (30-day
 
 ### 30-Day Outlook: January 15, 2027
 
-**ODIA Core:** P2.A chain-of-custody schema complete (Finding dict extended; DB migration landed; /matter/<matter_id> API endpoint live; frontend panel deployed). P2.C upload.py race condition guard landed. Fresno Metropolitan MAS V4.0 draft complete per Opus integrated synthesis pass.
+**ODIA Core:** P2.A chain-of-custody schema complete (Finding dict extended; DB migration landed; /matter/<matter_id> API endpoint live; frontend panel deployed). P2.C upload.py race condition guard landed. Fresno Metropolitan MAS V4.0 draft complete per Opus integrated synthesis pass. Six-County Expansion Phase 1A: Tier 1 portal survey complete; CPRA letters dispatched to Bakersfield, Clovis, Merced, Hanford, Delano, Los Banos (B-19 target).
 
 **C.O.N.T.R.A.:** Legislation 26-1576 integrated into D9 Surveillance-Industrial Chain node substrate. D9 Spec outline drafted. Sourcewell contract number confirmed via CPRA respondent production.
 
@@ -144,7 +148,7 @@ Concrete milestones per track across three checkpoints: January 15, 2027 (30-day
 
 **A.R.C.A.D.E.:** npm security PR merged (frontend plus desktop audit fix). Remaining garak probe sets analyzed.
 
-**Model Stack:** Live trace confirmation for RAIA v0 citation repair complete (7/7 target). odia-v5 training window decision locked (proceed if live traces show residual issues; skip if 7/7 confirmed).
+**Model Stack:** Live trace confirmation for RAIA v0 citation repair: Ollama confirmed running with odia-v4:latest (Dec 19); _repair_citations two-pass layer verified in raia_v0.py; citation_pool pipeline verified wired; full 7/7 live trace run against active DB requires API server start (target Jan 1-15 Window One). odia-v5 training window decision locked post-confirmation.
 
 **Legal Pipeline:** CPRA 26-1576 dispatched Dec 20 (operator action). In re Flock Group responsive motion observed per Dec 19 expectation. CA AG referral letter draft complete. S1983 V4.0 to V4.1 refinement in progress (target late January completion).
 
@@ -253,6 +257,9 @@ Section 1983 complaint filed in E.D. Cal. Fresno Division. Both scholarly articl
 - 7/7 live trace confirmation for RAIA v0 citation repair (requires Ollama + odia-v4 running)
 - Multi-index RAG routing (ace_collection, jim_collection via corpus_filter)
 - CPRA-06 through CPRA-14 batch (9 jurisdictions)
+- Six-County Jurisdictional Expansion Phase 1A: Tier 1 scraper development + document ingestion (Bakersfield, Clovis, Merced, Hanford, Delano, Los Banos; Q1 2027)
+- Six-County Jurisdictional Expansion Phases 1B/1C: Fresno County Sheriff/DA/Probation + Kern County Sheriff/DA/Probation (Q1 2027)
+- CPRA tracker infrastructure (data/cpra_tracker.db + /api/v1/cpra/status endpoint + frontend panel; Q1 2027)
 
 ---
 
@@ -425,6 +432,8 @@ Section 1983 complaint filed in E.D. Cal. Fresno Division. Both scholarly articl
 - D-02 SB 524 citation audit (l11+ requires verified citations)
 - Retroactive six-jurisdiction re-ingest against 15-detector corpus (P3)
 - Phases 3-6 (US Code corpus, 4 citation styles, multi-state)
+- Six-County Expansion corpus L-detector integration: Tier 1 through Tier 3 ingested documents routed through 15-detector pipeline; expected 15,000 to 60,000 new Tier 1 findings (Q1-Q2 2027)
+- Expansion corpus preference pair assembly for odia-v5 or v6 training window (post-Tier 1 ingestion; Q2-Q3 2027)
 
 ---
 
@@ -518,6 +527,9 @@ Load-bearing dependencies and their resolution paths through the April 29, 2027 
 | DLA Land and Maritime QPL (Connection 7) | odia-v2 Type 10 training | Request + QPL review | Q1-Q2 2027 (external) |
 | Sourcewell contract number verification | CPRA 26-1576 dispatch accuracy; D9 node substrate integrity | Operator verification before Dec 20 dispatch; letter restructured to request number in response | Dec 19, 2026 |
 | Fresno Legistar non-functional since Dec 7 | Fresno full corpus rebuild; City of Fresno live ingest | Weekly probe through Q1 2027; trigger rebuild on recovery | Q1 2027 (external) |
+| Expansion scraper development bandwidth | Tier 1 and Tier 2 ingestion rate across six new jurisdictions | Dedicated development context Q1 2027; Legistar, PrimeGov, CivicPlus patterns already proven; custom-per-city as fallback | March 2027 |
+| CPRA response processing capacity | Tier 1 and Tier 2 finding yield; Schwartz Element 1 substrate for new jurisdictions | CPRA tracker infrastructure buildout (data/cpra_tracker.db + /api/v1/cpra/status endpoint) | January 2027 |
+| oraculus_audit.db capacity planning | Long-term platform scalability at 125,000-plus documents | PostgreSQL migration assessment at Q3 2027; SQLite WAL adequate through Q2 2027 | September 2027 |
 | ~~upload.py race condition (P2.C)~~ | ~~Test suite warning only~~ | RESOLVED Dec 18 -- if job_id in _JOBS guard applied | DONE |
 | ~~L-27/L-28 naming reconciliation~~ | ~~V4.1 citation accuracy~~ | RESOLVED Dec 18 -- dispatcher + source files updated (commit 685aaf2) | DONE |
 
@@ -568,6 +580,10 @@ Of the remaining active blockers, four are post-filing-acceptable (Section 1281.
 | B-16 | Operator reviews L-11/12/13 rule lists | COMPLETE (all three wired) |
 | B-17 | D-05 corpus verified, D-02 citation audit, Connection 14 memo | COMPLETE -- D-05 DONE Dec 17 (84,943 verified); Connection 14 memo LANDED Dec 18 |
 | B-18 | odia-v4 authorized as production default | COMPLETE Dec 8 |
+| B-19 | Phase 1A Tier 1 portal surveys complete; CPRA letters dispatched to all six Tier 1 targets (Bakersfield, Clovis, Merced, Hanford, Delano, Los Banos) | PENDING End of Jan 2027 |
+| B-20 | Phase 1A first-wave document ingestion complete for Tier 1 targets where portals cooperated; CPRA response-tracking cadence established | PENDING End of Feb 2027 |
+| B-21 | Phase 1A complete; Phases 1B and 1C county umbrellas 50% complete; Tier 1 MAS-equivalent summaries drafted | PENDING End of Mar 2027 |
+| B-22 | Phase 1A ingestion completion verification; corpus delta confirmed against Tier 1 baseline projections | PENDING End of Jan 2027 |
 
 ---
 

@@ -1,0 +1,200 @@
+December 19, 2026
+
+Records Division
+Bakersfield Police Department
+1601 Truxtun Avenue
+Bakersfield, CA 93301
+
+Submitted via: Bakersfield Police Department Records Division (in person or mail); and
+City Clerk, City of Bakersfield, 1600 Truxtun Avenue, Bakersfield, CA 93301
+
+Re: California Public Records Act Request -- Surveillance Technology Contracts,
+    SB 1421 Disclosure Documentation, and Cross-Jurisdictional Data-Sharing Records
+    Gov. Code §§ 7920.000 et seq.
+
+Dear Records Division:
+
+Pursuant to the California Public Records Act (CPRA), Government Code §§ 7920.000
+et seq., I respectfully request the following public records from the Bakersfield
+Police Department (BPD) and, where applicable, the City of Bakersfield. This request
+arises from a systematic review of publicly available government records across the
+Central San Joaquin Valley identifying surveillance technology deployments that lack
+required statutory compliance documentation under current California law.
+
+Bakersfield is the most populous city in the operational scope of this review, and
+the Kern County procurement environment for Axon body-worn camera systems, Flock
+Safety ALPR infrastructure, and Mark43 public safety software deployments is a
+primary analytical focus. The following requests are grounded in established statutory
+compliance frameworks applicable to law enforcement agencies of BPD's size and
+procurement scope.
+
+────────────────────────────────────────────────────────────────────────────────
+REQUEST 1 -- ALPR DEPLOYMENT RECORDS AND FLOCK SAFETY CONTRACTS
+           (Civil Code §§ 1798.90.51 / 1798.90.55(b) / SB 524 / AB 481)
+────────────────────────────────────────────────────────────────────────────────
+
+Please provide:
+
+  1a. All contracts, purchase orders, amendments, sole-source justification
+      memoranda, and renewal options between BPD (or the City of Bakersfield
+      on BPD's behalf) and Flock Safety, LLC, for ALPR system procurement,
+      installation, maintenance, or data services, from January 1, 2018
+      through the date of this request.
+
+  1b. BPD's current ALPR usage and privacy policy required by Civil Code
+      § 1798.90.51, including the date of adoption, the date of most recent
+      update, and any public-facing posting location.
+
+  1c. The SB 524 (Stats. 2023, ch. 839) AI-transparency impact assessment, or
+      equivalent documentation, prepared before BPD deployed or accessed any
+      Flock Safety ALPR system or AI-assisted surveillance tool, including any
+      third-party AI components integrated into the Flock Safety platform.
+
+  1d. BPD's AB 481 (Gov. Code § 7070 et seq.) Militarized Equipment Use Policy
+      as approved by the Bakersfield City Council, specifically identifying ALPR
+      systems as a covered technology category, along with the City Council
+      resolution adopting the policy.
+
+  1e. BPD's AB 481 annual reports for fiscal years 2022-23, 2023-24, 2024-25,
+      and 2025-26, together with any City Council resolutions ratifying them,
+      to the extent those reports address ALPR system deployment.
+
+  1f. All data-sharing agreements, network participation agreements, or
+      interoperability agreements authorizing BPD to share ALPR data with,
+      or access ALPR data from, any other agency -- including but not limited
+      to the Kern County Sheriff's Office, any city within Kern County, or any
+      regional or statewide ALPR network administered by Flock Safety, LLC.
+
+────────────────────────────────────────────────────────────────────────────────
+REQUEST 2 -- AXON BODY-WORN CAMERA AND TASER CONTRACTS
+           (SB 1421 / Pen. Code § 832.7 / AB 481)
+────────────────────────────────────────────────────────────────────────────────
+
+Please provide:
+
+  2a. All contracts, purchase orders, amendments, sole-source justification
+      memoranda, and renewal options between BPD (or the City of Bakersfield)
+      and Axon Enterprise, Inc. (formerly TASER International), for body-worn
+      camera systems, Taser devices, digital evidence management (Axon Evidence),
+      or any AI-assisted component of the Axon platform, from January 1, 2016
+      through the date of this request.
+
+  2b. BPD's body-worn camera policy, including the activation policy, review
+      policy, and public-disclosure policy, as currently in effect.
+
+  2c. The SB 1421 (Pen. Code § 832.7) disclosure policy, documenting how BPD
+      determines which body-worn camera footage is subject to mandatory public
+      disclosure following a critical incident, officer-involved shooting, or
+      sustained finding of dishonesty.
+
+  2d. All Sourcewell cooperative purchasing agreement documentation associated
+      with any Axon procurement, including the Sourcewell contract number, the
+      solicitation basis, and any sole-source or cooperative purchasing
+      justification memo submitted to the City Council or City Manager.
+
+  2e. Any Axon Officer Safety Plan (OSP) contract, renewal option, or amendment
+      currently in effect, including the base term, renewal dates, and total
+      contract value.
+
+────────────────────────────────────────────────────────────────────────────────
+REQUEST 3 -- MARK43 CAD/RMS CONTRACTS AND VENDOR SUBSTITUTION RECORDS
+           (Gov. Code § 7922.535 / L-27 Consent Calendar Substrate / L-28 Substrate)
+────────────────────────────────────────────────────────────────────────────────
+
+Please provide:
+
+  3a. All contracts, purchase orders, amendments, and sole-source justification
+      memoranda between BPD (or the City of Bakersfield) and Mark43, Inc. for
+      computer-aided dispatch (CAD) or records management system (RMS) services,
+      from January 1, 2016 through the date of this request.
+
+  3b. Any City Council agenda item, staff report, or consent calendar item
+      approving, authorizing, or renewing a Mark43 contract, including minutes
+      of the meeting at which the item was voted.
+
+  3c. Any documentation reflecting a vendor transition from a prior CAD or RMS
+      vendor to Mark43, including any transition plan, data migration agreement,
+      or sole-source justification documenting the absence of competitive
+      solicitation.
+
+────────────────────────────────────────────────────────────────────────────────
+REQUEST 4 -- JAG AND FEDERAL GRANT COMPLIANCE
+           (34 U.S.C. § 10152 / Special Condition 21 Anti-Supplanting)
+────────────────────────────────────────────────────────────────────────────────
+
+Please provide:
+
+  4a. All JAG award letters, sub-award agreements, and MOUs under which BPD
+      has received or administered JAG funds for any purpose, from federal
+      fiscal years 2006 through 2026.
+
+  4b. Any itemized equipment or technology lists submitted with JAG grant
+      applications or award certifications, including any entries for ALPR
+      systems, body-worn cameras, Taser devices, or other surveillance or
+      law enforcement technology.
+
+  4c. The anti-supplanting certification (Special Condition 21) submitted with
+      or alongside each BPD JAG award acceptance.
+
+  4d. Any SLESA (Secure and Fair Enforcement for Mortgage Licensing Act) or
+      Byrne Memorial Justice Assistance Grant documentation for fiscal years
+      2020 through 2026.
+
+────────────────────────────────────────────────────────────────────────────────
+REQUEST 5 -- SB 1421 INCIDENT DISCLOSURE RECORDS
+           (Pen. Code § 832.7(b))
+────────────────────────────────────────────────────────────────────────────────
+
+Please provide:
+
+  5a. All records required to be disclosed under Pen. Code § 832.7(b)(1)(A)
+      through (C) for any BPD officer involved in a sustained finding of
+      dishonesty, an officer-involved shooting, or a use-of-force incident
+      resulting in death or great bodily injury, for calendar years 2020
+      through 2026, to the extent not previously publicly disclosed.
+
+  5b. BPD's written policy or procedure for identifying, compiling, and
+      releasing SB 1421 records in response to public requests.
+
+────────────────────────────────────────────────────────────────────────────────
+FORMAT AND TIMELINE
+────────────────────────────────────────────────────────────────────────────────
+
+Please provide records in electronic format (PDF, XLSX, or searchable text) where
+available. Acknowledgment is required within 10 calendar days per Gov. Code
+§ 7922.535. Records may be provided on a rolling basis as they are identified.
+
+To the extent records are withheld, please provide a written index identifying
+each withheld record, the specific statutory exemption claimed, and the factual
+basis for the exemption per Gov. Code § 7923.000 et seq.
+
+If any fee estimate will exceed $50.00, please notify me before incurring costs.
+
+Sincerely,
+
+[REQUESTER NAME]
+[ADDRESS]
+[CITY, STATE ZIP]
+[EMAIL]
+[PHONE]
+
+────────────────────────────────────────────────────────────────────────────────
+DOCUMENT LOG (internal reference -- do not include in submission)
+  Generated:    2026-12-19
+  Framework:    Six-County Jurisdictional Expansion Framework V1.0 (Dec 19, 2026)
+  Tier:         Tier 1 (Bakersfield -- highest-priority uncovered municipality)
+  Population:   ~413,000 (Kern County seat)
+  Agency:       Bakersfield Police Department (BPD) -- independent municipal force
+  Known Deployment: Axon + Flock Safety (confirmed per Expansion Framework III.1)
+  Portal:       bakersfieldcity.us (Legistar likely; pending portal survey)
+  L-Detector:   l1_statutory_applicability, l2_procedural_compliance,
+                l5_federal_grant_compliance, l27_sb1421_disclosure_pattern,
+                l28_vendor_substitution_anomaly
+  CPRA basis:   Gov. Code §§ 7920.000, 7922.535, 7923.000 et seq.
+  Surveillance: Civil Code §§ 1798.90.51, 1798.90.55(b) (ALPR operator policy);
+                SB 524 (Stats. 2023, ch. 839) (AI transparency, eff. 1/1/2024);
+                AB 481 (Gov. Code § 7070 et seq.) (militarized equipment)
+  SB 1421:      Pen. Code § 832.7(b) (officer records disclosure)
+  Federal:      34 U.S.C. § 10152(a)(1)(G) (JAG anti-supplanting)
+  Tracking ID:  CPRA-BPD-TIER1-001
+────────────────────────────────────────────────────────────────────────────────

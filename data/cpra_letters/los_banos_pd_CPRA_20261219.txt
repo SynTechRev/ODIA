@@ -1,0 +1,164 @@
+December 19, 2026
+
+Records Division
+Los Banos Police Department
+520 J Street
+Los Banos, CA 93635
+
+Submitted via: Los Banos Police Department Records Division (in person or mail); and
+City Clerk, City of Los Banos, 520 J Street, Los Banos, CA 93635
+
+Re: California Public Records Act Request -- Surveillance Technology Contracts,
+    SB 1421 Disclosure Documentation, Federal Grant Compliance, and
+    Cross-Jurisdictional Data-Sharing Records
+    Gov. Code §§ 7920.000 et seq.
+
+Dear Records Division:
+
+Pursuant to the California Public Records Act (CPRA), Government Code §§ 7920.000
+et seq., I respectfully request the following public records from the Los Banos
+Police Department (LBPD) and, where applicable, the City of Los Banos. This request
+arises from a systematic review of publicly available government records across the
+Central San Joaquin Valley identifying surveillance technology deployments that lack
+required statutory compliance documentation under current California law.
+
+Los Banos is the west-side anchor of Merced County and sits within the Interstate 5
+transit corridor -- one of the highest-volume north-south transportation routes in
+California. The I-5 corridor position creates elevated probability of cross-agency
+ALPR data-sharing with the California Highway Patrol, Merced County Sheriff's
+Office, and neighboring jurisdictions in Stanislaus and San Joaquin Counties. The
+San Luis Reservoir proximity also introduces federal Bureau of Reclamation and
+Department of Water Resources jurisdiction adjacency.
+
+────────────────────────────────────────────────────────────────────────────────
+REQUEST 1 -- ALPR DEPLOYMENT RECORDS AND SURVEILLANCE CONTRACTS
+           (Civil Code §§ 1798.90.51 / 1798.90.55(b) / SB 524 / AB 481)
+────────────────────────────────────────────────────────────────────────────────
+
+Please provide:
+
+  1a. All contracts, purchase orders, amendments, sole-source justification
+      memoranda, and renewal options between LBPD (or the City of Los Banos
+      on LBPD's behalf) and Flock Safety, LLC, or any other ALPR vendor,
+      for ALPR system procurement, installation, maintenance, or data
+      services, from January 1, 2018 through the date of this request.
+
+  1b. LBPD's current ALPR usage and privacy policy required by Civil Code
+      § 1798.90.51, including the date of adoption, the date of most recent
+      update, and any public-facing posting location.
+
+  1c. The SB 524 (Stats. 2023, ch. 839) AI-transparency impact assessment, or
+      equivalent documentation, prepared before LBPD deployed or accessed any
+      ALPR or AI-assisted surveillance system.
+
+  1d. LBPD's AB 481 (Gov. Code § 7070 et seq.) Militarized Equipment Use Policy
+      as approved by the Los Banos City Council, along with the City Council
+      resolution adopting the policy.
+
+  1e. LBPD's AB 481 annual reports for fiscal years 2022-23, 2023-24, 2024-25,
+      and 2025-26, together with any City Council resolutions ratifying them.
+
+  1f. All data-sharing agreements, network participation agreements, or
+      interoperability agreements authorizing LBPD to share ALPR data with,
+      or access ALPR data from, any other agency -- including but not limited
+      to the Merced County Sheriff's Office, the California Highway Patrol,
+      or any regional or statewide ALPR network administered by Flock Safety
+      or any other vendor.
+
+────────────────────────────────────────────────────────────────────────────────
+REQUEST 2 -- AXON BODY-WORN CAMERA AND TASER CONTRACTS
+           (SB 1421 / Pen. Code § 832.7 / AB 481)
+────────────────────────────────────────────────────────────────────────────────
+
+Please provide:
+
+  2a. All contracts, purchase orders, amendments, and renewal options between
+      LBPD (or the City of Los Banos) and Axon Enterprise, Inc., for body-worn
+      camera systems, Taser devices, digital evidence management, or any
+      AI-assisted component of the Axon platform, from January 1, 2016
+      through the date of this request.
+
+  2b. LBPD's body-worn camera policy, including the activation policy, review
+      policy, and public-disclosure policy.
+
+  2c. LBPD's SB 1421 (Pen. Code § 832.7) disclosure policy for critical
+      incidents, officer-involved shootings, and sustained findings of
+      dishonesty.
+
+  2d. Any Sourcewell cooperative purchasing documentation associated with
+      any Axon procurement.
+
+────────────────────────────────────────────────────────────────────────────────
+REQUEST 3 -- I-5 CORRIDOR ENFORCEMENT AND CHECKPOINT RECORDS
+           (Transit Corridor Cross-Agency Pattern Substrate)
+────────────────────────────────────────────────────────────────────────────────
+
+Please provide:
+
+  3a. All MOUs, data-sharing agreements, or joint operations protocols
+      between LBPD and the California Highway Patrol, the Merced County
+      Sheriff's Office, or any federal agency, governing joint enforcement
+      operations within or adjacent to the I-5 corridor in the Los Banos
+      area, from January 1, 2018 through the date of this request.
+
+  3b. Any LBPD documentation of participation in a sobriety checkpoint,
+      license checkpoint, or multi-agency enforcement operation along
+      Interstate 5 or Highway 152, from January 1, 2020 through the
+      date of this request, including any after-action reports.
+
+────────────────────────────────────────────────────────────────────────────────
+REQUEST 4 -- JAG AND FEDERAL GRANT COMPLIANCE
+           (34 U.S.C. § 10152 / Special Condition 21)
+────────────────────────────────────────────────────────────────────────────────
+
+Please provide:
+
+  4a. All JAG award letters, sub-award agreements, and MOUs under which LBPD
+      has received or administered JAG funds, from federal fiscal years 2006
+      through 2026.
+
+  4b. Any itemized equipment or technology lists submitted with JAG grant
+      applications, including entries for ALPR, body-worn cameras, or other
+      surveillance technology.
+
+  4c. The anti-supplanting certification (Special Condition 21) submitted with
+      each LBPD JAG award acceptance.
+
+────────────────────────────────────────────────────────────────────────────────
+FORMAT AND TIMELINE
+────────────────────────────────────────────────────────────────────────────────
+
+Please provide records in electronic format (PDF, XLSX, or searchable text) where
+available. Acknowledgment is required within 10 calendar days per Gov. Code
+§ 7922.535. Records may be provided on a rolling basis as they are identified.
+
+To the extent records are withheld, please provide a written index identifying
+each withheld record, the specific statutory exemption claimed, and the factual
+basis for the exemption per Gov. Code § 7923.000 et seq.
+
+If any fee estimate will exceed $50.00, please notify me before incurring costs.
+
+Sincerely,
+
+[REQUESTER NAME]
+[ADDRESS]
+[CITY, STATE ZIP]
+[EMAIL]
+[PHONE]
+
+────────────────────────────────────────────────────────────────────────────────
+DOCUMENT LOG (internal reference -- do not include in submission)
+  Generated:    2026-12-19
+  Framework:    Six-County Jurisdictional Expansion Framework V1.0 (Dec 19, 2026)
+  Tier:         Tier 1 (Los Banos -- Merced County west-side anchor)
+  Population:   ~45,000 (Merced County)
+  Agency:       Los Banos Police Department (LBPD) -- independent municipal force
+  Structural:   I-5 corridor; San Luis Reservoir proximity; CHP overlap pattern
+  Analytical:   Cross-agency transit-corridor ALPR data-sharing; federal nexus
+  Portal:       losbanos.org (CivicPlus or self-hosted; pending portal survey)
+  L-Detector:   l1_statutory_applicability, l2_procedural_compliance,
+                l5_federal_grant_compliance, l27_sb1421_disclosure_pattern,
+                l28_vendor_substitution_anomaly
+  CPRA basis:   Gov. Code §§ 7920.000, 7922.535, 7923.000 et seq.
+  Tracking ID:  CPRA-LBPD-TIER1-001
+────────────────────────────────────────────────────────────────────────────────

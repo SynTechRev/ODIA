@@ -1,0 +1,161 @@
+December 19, 2026
+
+Records Division
+Hanford Police Department
+315 N. Douty Street
+Hanford, CA 93230
+
+Submitted via: Hanford Police Department Records Division (in person or mail); and
+City Clerk, City of Hanford, 315 N. Douty Street, Hanford, CA 93230
+
+Re: California Public Records Act Request -- Surveillance Technology Contracts,
+    SB 1421 Disclosure Documentation, Federal Grant Compliance, and
+    Cross-Jurisdictional Data-Sharing Records
+    Gov. Code §§ 7920.000 et seq.
+
+Dear Records Division:
+
+Pursuant to the California Public Records Act (CPRA), Government Code §§ 7920.000
+et seq., I respectfully request the following public records from the Hanford Police
+Department (HPD) and, where applicable, the City of Hanford. This request arises from
+a systematic review of publicly available government records across the Central San
+Joaquin Valley identifying surveillance technology deployments that lack required
+statutory compliance documentation under current California law.
+
+Hanford is the county seat of Kings County, which carries three state correctional
+institutions (California Correctional Institution Corcoran, California State Prison
+Corcoran, and Avenal State Prison) and Naval Air Station Lemoore within its
+geographic boundaries. The concentration of correctional, military, and municipal
+law enforcement infrastructure in Kings County creates a distinctive federal-grant
+and cross-agency data-sharing environment that is a primary analytical focus.
+
+────────────────────────────────────────────────────────────────────────────────
+REQUEST 1 -- ALPR DEPLOYMENT RECORDS AND FLOCK SAFETY CONTRACTS
+           (Civil Code §§ 1798.90.51 / 1798.90.55(b) / SB 524 / AB 481)
+────────────────────────────────────────────────────────────────────────────────
+
+Please provide:
+
+  1a. All contracts, purchase orders, amendments, sole-source justification
+      memoranda, and renewal options between HPD (or the City of Hanford on
+      HPD's behalf) and Flock Safety, LLC, for ALPR system procurement,
+      installation, maintenance, or data services, from January 1, 2018
+      through the date of this request.
+
+  1b. HPD's current ALPR usage and privacy policy required by Civil Code
+      § 1798.90.51, including the date of adoption, the date of most recent
+      update, and any public-facing posting location.
+
+  1c. The SB 524 (Stats. 2023, ch. 839) AI-transparency impact assessment, or
+      equivalent documentation, prepared before HPD deployed or accessed any
+      ALPR or AI-assisted surveillance system.
+
+  1d. HPD's AB 481 (Gov. Code § 7070 et seq.) Militarized Equipment Use Policy
+      as approved by the Hanford City Council, along with the City Council
+      resolution adopting the policy.
+
+  1e. HPD's AB 481 annual reports for fiscal years 2022-23, 2023-24, 2024-25,
+      and 2025-26, together with any City Council resolutions ratifying them.
+
+  1f. All data-sharing agreements, network participation agreements, or
+      interoperability agreements authorizing HPD to share ALPR data with,
+      or access ALPR data from, any other agency -- including but not limited
+      to the Kings County Sheriff's Office, the Lemoore Police Department,
+      or any statewide ALPR network.
+
+────────────────────────────────────────────────────────────────────────────────
+REQUEST 2 -- AXON BODY-WORN CAMERA AND TASER CONTRACTS
+           (SB 1421 / Pen. Code § 832.7 / AB 481)
+────────────────────────────────────────────────────────────────────────────────
+
+Please provide:
+
+  2a. All contracts, purchase orders, amendments, sole-source justification
+      memoranda, and renewal options between HPD (or the City of Hanford) and
+      Axon Enterprise, Inc., for body-worn camera systems, Taser devices,
+      digital evidence management, or any AI-assisted component of the Axon
+      platform, from January 1, 2016 through the date of this request.
+
+  2b. HPD's body-worn camera policy, including the activation policy, review
+      policy, and public-disclosure policy.
+
+  2c. HPD's SB 1421 (Pen. Code § 832.7) disclosure policy for critical
+      incidents, officer-involved shootings, and sustained findings of
+      dishonesty.
+
+  2d. Any Sourcewell cooperative purchasing documentation associated with
+      any Axon procurement.
+
+────────────────────────────────────────────────────────────────────────────────
+REQUEST 3 -- FEDERAL FACILITY COORDINATION RECORDS
+           (NAS Lemoore Adjacency / Kings County Prison Infrastructure)
+────────────────────────────────────────────────────────────────────────────────
+
+Please provide:
+
+  3a. All MOUs, data-sharing agreements, or joint operations protocols
+      between HPD and the Kings County Sheriff's Office, NAS Lemoore
+      security or law enforcement staff, or any California Department of
+      Corrections and Rehabilitation (CDCR) facility within Kings County,
+      governing information sharing, joint patrol, or ALPR data exchange.
+
+  3b. Any documentation of HPD participation in a regional or county-wide
+      task force or intelligence-sharing network that includes federal agency
+      participation (FBI, DEA, HSI, or Naval Criminal Investigative Service).
+
+────────────────────────────────────────────────────────────────────────────────
+REQUEST 4 -- JAG AND FEDERAL GRANT COMPLIANCE
+           (34 U.S.C. § 10152 / Special Condition 21)
+────────────────────────────────────────────────────────────────────────────────
+
+Please provide:
+
+  4a. All JAG award letters, sub-award agreements, and MOUs under which HPD
+      has received or administered JAG funds, from federal fiscal years 2006
+      through 2026.
+
+  4b. Any itemized equipment or technology lists submitted with JAG grant
+      applications, including entries for ALPR, body-worn cameras, or other
+      surveillance technology.
+
+  4c. The anti-supplanting certification (Special Condition 21) submitted with
+      each HPD JAG award acceptance.
+
+────────────────────────────────────────────────────────────────────────────────
+FORMAT AND TIMELINE
+────────────────────────────────────────────────────────────────────────────────
+
+Please provide records in electronic format (PDF, XLSX, or searchable text) where
+available. Acknowledgment is required within 10 calendar days per Gov. Code
+§ 7922.535. Records may be provided on a rolling basis as they are identified.
+
+To the extent records are withheld, please provide a written index identifying
+each withheld record, the specific statutory exemption claimed, and the factual
+basis for the exemption per Gov. Code § 7923.000 et seq.
+
+If any fee estimate will exceed $50.00, please notify me before incurring costs.
+
+Sincerely,
+
+[REQUESTER NAME]
+[ADDRESS]
+[CITY, STATE ZIP]
+[EMAIL]
+[PHONE]
+
+────────────────────────────────────────────────────────────────────────────────
+DOCUMENT LOG (internal reference -- do not include in submission)
+  Generated:    2026-12-19
+  Framework:    Six-County Jurisdictional Expansion Framework V1.0 (Dec 19, 2026)
+  Tier:         Tier 1 (Hanford -- Kings County seat)
+  Population:   ~58,000 (Kings County seat)
+  Agency:       Hanford Police Department (HPD) -- independent municipal force
+  Structural:   Kings County = 3 state prisons + NAS Lemoore; federal overlay
+  Connection:   Connection 11 FOIA (NAS Lemoore AI data center) is adjacent substrate
+  Portal:       ci.hanford.ca.us (CivicPlus or self-hosted; pending portal survey)
+  L-Detector:   l1_statutory_applicability, l2_procedural_compliance,
+                l5_federal_grant_compliance, l27_sb1421_disclosure_pattern,
+                l28_vendor_substitution_anomaly
+  CPRA basis:   Gov. Code §§ 7920.000, 7922.535, 7923.000 et seq.
+  Tracking ID:  CPRA-HPD-TIER1-001
+────────────────────────────────────────────────────────────────────────────────

@@ -1,0 +1,166 @@
+December 19, 2026
+
+Records Division
+Merced Police Department
+643 W. 22nd Street
+Merced, CA 95340
+
+Submitted via: Merced Police Department Records Division (in person or mail); and
+City Clerk, City of Merced, 678 W. 18th Street, Merced, CA 95340
+
+Re: California Public Records Act Request -- Surveillance Technology Contracts,
+    SB 1421 Disclosure Documentation, and Cross-Jurisdictional Data-Sharing Records
+    Gov. Code §§ 7920.000 et seq.
+
+Dear Records Division:
+
+Pursuant to the California Public Records Act (CPRA), Government Code §§ 7920.000
+et seq., I respectfully request the following public records from the Merced Police
+Department (MPD) and, where applicable, the City of Merced. This request arises from
+a systematic review of publicly available government records across the Central San
+Joaquin Valley identifying surveillance technology deployments that lack required
+statutory compliance documentation under current California law.
+
+Merced presents a structurally significant analytical target within the operational
+scope: MPD operates alongside the UC Merced Police Department (UCPD) and the Merced
+County Sheriff's Office within overlapping geographic jurisdictions. Multi-agency
+ALPR data-sharing and cross-agency coordination patterns in this tri-agency
+environment are a primary analytical focus. Merced was flagged in the CPRA-06
+through CPRA-14 batch expansion prior to this request.
+
+────────────────────────────────────────────────────────────────────────────────
+REQUEST 1 -- ALPR DEPLOYMENT RECORDS AND FLOCK SAFETY CONTRACTS
+           (Civil Code §§ 1798.90.51 / 1798.90.55(b) / SB 524 / AB 481)
+────────────────────────────────────────────────────────────────────────────────
+
+Please provide:
+
+  1a. All contracts, purchase orders, amendments, sole-source justification
+      memoranda, and renewal options between MPD (or the City of Merced on
+      MPD's behalf) and Flock Safety, LLC, for ALPR system procurement,
+      installation, maintenance, or data services, from January 1, 2018
+      through the date of this request.
+
+  1b. MPD's current ALPR usage and privacy policy required by Civil Code
+      § 1798.90.51, including the date of adoption, the date of most recent
+      update, and any public-facing posting location.
+
+  1c. The SB 524 (Stats. 2023, ch. 839) AI-transparency impact assessment, or
+      equivalent documentation, prepared before MPD deployed or accessed any
+      Flock Safety ALPR system or AI-assisted surveillance tool.
+
+  1d. MPD's AB 481 (Gov. Code § 7070 et seq.) Militarized Equipment Use Policy
+      as approved by the Merced City Council, along with the City Council
+      resolution adopting the policy.
+
+  1e. MPD's AB 481 annual reports for fiscal years 2022-23, 2023-24, 2024-25,
+      and 2025-26, together with any City Council resolutions ratifying them.
+
+  1f. All data-sharing agreements, network participation agreements, or
+      interoperability agreements authorizing MPD to share ALPR data with,
+      or access ALPR data from, any other agency -- including but not limited
+      to the UC Merced Police Department, the Merced County Sheriff's Office,
+      the Atwater Police Department, or any regional or statewide ALPR network.
+
+────────────────────────────────────────────────────────────────────────────────
+REQUEST 2 -- AXON BODY-WORN CAMERA AND TASER CONTRACTS
+           (SB 1421 / Pen. Code § 832.7 / AB 481)
+────────────────────────────────────────────────────────────────────────────────
+
+Please provide:
+
+  2a. All contracts, purchase orders, amendments, sole-source justification
+      memoranda, and renewal options between MPD (or the City of Merced) and
+      Axon Enterprise, Inc., for body-worn camera systems, Taser devices,
+      digital evidence management, or any AI-assisted component of the Axon
+      platform, from January 1, 2016 through the date of this request.
+
+  2b. MPD's body-worn camera policy, including the activation policy, review
+      policy, and public-disclosure policy, as currently in effect.
+
+  2c. MPD's SB 1421 (Pen. Code § 832.7) disclosure policy for critical
+      incidents, officer-involved shootings, and sustained findings of
+      dishonesty.
+
+  2d. All Sourcewell cooperative purchasing agreement documentation associated
+      with any Axon procurement, including the Sourcewell contract number.
+
+  2e. Any Axon Officer Safety Plan (OSP) contract currently in effect,
+      including base term, renewal dates, and total contract value.
+
+────────────────────────────────────────────────────────────────────────────────
+REQUEST 3 -- UC MERCED INTER-AGENCY COORDINATION RECORDS
+           (Gov. Code § 7920.000 / Multi-Agency Pattern Substrate)
+────────────────────────────────────────────────────────────────────────────────
+
+Please provide:
+
+  3a. All MOUs, data-sharing agreements, or coordination protocols between
+      MPD and the UC Merced Police Department governing joint patrol,
+      shared records access, or ALPR data exchange, from January 1, 2016
+      through the date of this request.
+
+  3b. Any mutual aid agreement, operational protocol, or joint task force
+      charter governing MPD coordination with the Merced County Sheriff's
+      Office for operations in or adjacent to the UC Merced campus or
+      surrounding residential areas.
+
+  3c. Any joint intelligence or information-sharing agreement between MPD
+      and any California Highway Patrol (CHP) unit operating in the
+      Merced jurisdiction.
+
+────────────────────────────────────────────────────────────────────────────────
+REQUEST 4 -- JAG AND FEDERAL GRANT COMPLIANCE
+           (34 U.S.C. § 10152 / Special Condition 21)
+────────────────────────────────────────────────────────────────────────────────
+
+Please provide:
+
+  4a. All JAG award letters, sub-award agreements, and MOUs under which MPD
+      has received or administered JAG funds, from federal fiscal years 2006
+      through 2026.
+
+  4b. Any itemized equipment or technology lists submitted with JAG grant
+      applications or award certifications, including entries for ALPR,
+      body-worn cameras, or other surveillance technology.
+
+  4c. The anti-supplanting certification (Special Condition 21) submitted with
+      each MPD JAG award acceptance.
+
+────────────────────────────────────────────────────────────────────────────────
+FORMAT AND TIMELINE
+────────────────────────────────────────────────────────────────────────────────
+
+Please provide records in electronic format (PDF, XLSX, or searchable text) where
+available. Acknowledgment is required within 10 calendar days per Gov. Code
+§ 7922.535. Records may be provided on a rolling basis as they are identified.
+
+To the extent records are withheld, please provide a written index identifying
+each withheld record, the specific statutory exemption claimed, and the factual
+basis for the exemption per Gov. Code § 7923.000 et seq.
+
+If any fee estimate will exceed $50.00, please notify me before incurring costs.
+
+Sincerely,
+
+[REQUESTER NAME]
+[ADDRESS]
+[CITY, STATE ZIP]
+[EMAIL]
+[PHONE]
+
+────────────────────────────────────────────────────────────────────────────────
+DOCUMENT LOG (internal reference -- do not include in submission)
+  Generated:    2026-12-19
+  Framework:    Six-County Jurisdictional Expansion Framework V1.0 (Dec 19, 2026)
+  Tier:         Tier 1 (Merced -- Merced County seat; UC Merced adjacency)
+  Population:   ~89,000 (Merced County seat)
+  Agency:       Merced Police Department (MPD) -- independent municipal force
+  Known Pattern: UC Merced multi-agency overlay (MPD + UCPD + Sheriff)
+  Portal:       cityofmerced.org (CivicPlus or iCompass; pending portal survey)
+  L-Detector:   l1_statutory_applicability, l2_procedural_compliance,
+                l5_federal_grant_compliance, l27_sb1421_disclosure_pattern,
+                l28_vendor_substitution_anomaly, l12_litigation_response
+  CPRA basis:   Gov. Code §§ 7920.000, 7922.535, 7923.000 et seq.
+  Tracking ID:  CPRA-MPD-TIER1-001
+────────────────────────────────────────────────────────────────────────────────
