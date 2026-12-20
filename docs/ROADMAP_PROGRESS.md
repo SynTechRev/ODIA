@@ -3,7 +3,7 @@
 **Version** 3.9.2 / Post-odia-v4 Deployment / S.A.B.E.R. Phase 2 M1 Complete
 **Corpus (Dec 17 verified)** 282,051 findings / 84,943 docs / 17 jurisdictions
 **GCA Status** Filed 2026-10-29. 45-day gate: PASSED Dec 12/13, 2026
-**Report Date** 2026-12-17
+**Report Date** 2026-12-17 (updated Dec 18, 2026)
 **Active Model** odia-v4 (DPO, 70 pairs) -- odia-v3 to backup
 **Architect** MARS (Marco Anthony Ramon Sanchez)
 
@@ -35,11 +35,11 @@
 
 The six tracks stand in a load-bearing configuration against the April 29, 2027 S.1983 filing target. The dependency graph resolves to three primary chains:
 
-**Chain One (Legal Pipeline Critical Path):** GCA (COMPLETE) -> 945.6 windows locked (COMPLETE) -> S1983 V4.0 (COMPLETE) -> RAIA v0 citation repair (COMPLETE Dec 17) -> odia_legal L-7/L-8/L-9 build (PENDING Q1 2027) -> S1983 V4.1 refinement (PENDING Late Jan 2027) -> Four-week operator review (PENDING Early Apr 2027) -> April 29, 2027 Filing.
+**Chain One (Legal Pipeline Critical Path):** GCA (COMPLETE) -> 945.6 windows locked (COMPLETE) -> S1983 V4.0 (COMPLETE) -> RAIA v0 citation repair (COMPLETE Dec 17) -> odia_legal L-7/L-8/L-9 wired (CONFIRMED Active Dec 18) -> S1983 V4.1 refinement (PENDING Late Jan 2027) -> Four-week operator review (PENDING Early Apr 2027) -> April 29, 2027 Filing.
 
-**Chain Two (Evidentiary Substrate):** HybridRetriever production index (COMPLETE) -> 15-detector dispatcher (COMPLETE) -> Retroactive six-jurisdiction re-ingest (PENDING Window One) -> Chain-of-custody schema P2.A (PENDING Dec 31) -> Scholarly article submissions (PENDING Feb-Mar 2027) -> Contemporaneous publication strategy at filing.
+**Chain Two (Evidentiary Substrate):** HybridRetriever production index (COMPLETE) -> 15-detector dispatcher (COMPLETE) -> Retroactive six-jurisdiction re-ingest (PENDING Window One) -> Chain-of-custody schema P2.A (COMPLETE Dec 18) -> Scholarly article submissions (PENDING Feb-Mar 2027) -> Contemporaneous publication strategy at filing.
 
-**Chain Three (Cryptographic Integrity):** S.A.B.E.R. Phase 1 (COMPLETE) -> Phase 2 M1 ML-DSA-87 (COMPLETE Dec 17) -> Connection 14 Audit Methodology Memorandum (PENDING B-17 status check) -> D8 scholarly publication readiness -> Admissibility foundation at filing.
+**Chain Three (Cryptographic Integrity):** S.A.B.E.R. Phase 1 (COMPLETE) -> Phase 2 M1 ML-DSA-87 (COMPLETE Dec 17) -> Connection 14 Audit Methodology Memorandum (COMPLETE Dec 18) -> D8 scholarly publication readiness -> Admissibility foundation at filing.
 
 ### Critical Path to April 29, 2027
 
@@ -47,7 +47,7 @@ The April 29, 2027 filing date sits 133 days from Dec 17. The critical path walk
 
 1. CPRA 26-1576 dispatch (Dec 20): opens Fresno respondent window.
 2. Live trace confirmation for citation repair (by Jan 15): confirms odia-v4 ready as authoritative analytical substrate for V4.1.
-3. Connection 14 memorandum status (by Dec 31): either confirms landed or opens drafting window; gates D8.
+3. Connection 14 memorandum (COMPLETE Dec 18): operative as of Dec 18; B-17 CLOSED; D8 drafting unblocked.
 4. Retroactive six-jurisdiction re-ingest (by Jan 15): supplies L-11 through L-28 findings on complaint-relevant 14,000-plus documents.
 5. V4.0 to V4.1 refinement (Late Jan 2027): integrates Section 912.4 supersession, corpus baseline update (148,000 to 282,051), new counter-archive artifacts.
 6. Scholarly article submissions (Mar 2027): contemporaneous appearance strategy requires late-March submission for April publication.
@@ -61,7 +61,7 @@ Slippage in items 2 through 6 compresses item 7 (operator review) proportionally
 |---|---|---|
 | ODIA Core (92%) | LOW | Platform stable; P2 items are quick fixes with clear scope; four-bug webhook cascade already resolved |
 | C.O.N.T.R.A. (72%) | MODERATE | Section 1281.96 pipeline blocker remains; FOIA timelines are non-controllable but post-complaint acceptable |
-| odia_legal (58%) | MODERATE | L-7/L-8/L-9 pending plus L-29 through L-32 P3; retroactive re-ingest is the pacing item for V4.1 substrate |
+| odia_legal (58%) | MODERATE | L-7/L-8/L-9 confirmed Active in dispatcher Dec 18; L-29 through L-32 P3 remains; retroactive re-ingest is the pacing item for V4.1 substrate |
 | S.A.B.E.R. (32%) | LOW | M1 complete ahead of schedule; M2 opportunistic; M3-M6 are long-term and do not gate April 29 filing |
 | A.R.C.A.D.E. (14%) | LOW | Tier 1 maturation on routine cadence; Tier 2-4 require new infrastructure and have no April 29 dependency |
 | Model Stack (95%) | LOW | odia-v4 live and gate-cleared; citation repair layer landed; odia-v5 is optional upgrade pending live trace outcome |
@@ -74,8 +74,8 @@ Platform aggregate risk: LOW to MODERATE. The two MODERATE tracks (C.O.N.T.R.A. 
 |---|---|
 | ODIA Core | Complete P2.A chain-of-custody schema by Dec 31 to establish file-level matter view for complaint exhibit infrastructure before V4.1 refinement cycle |
 | C.O.N.T.R.A. | Draft D9 Surveillance-Industrial Chain Spec (80-120 pp) in Q1 2027; defer Section 1281.96 pipeline to post-complaint window without impact to April 29 |
-| odia_legal | Prioritize L-7/L-8/L-9 completion before L-29 through L-32 build; deepens existing detector coverage on the paths S1983 V4.1 cites; run retroactive six-jurisdiction re-ingest in first week of Window One |
-| S.A.B.E.R. | Lock Connection 14 memorandum status immediately (B-17 Dec 5 deadline); gates D8 publication and expert witness readiness; defer M2 to Q2 2027 if bandwidth warrants |
+| odia_legal | L-7/L-8/L-9 confirmed Active in dispatcher Dec 18; advance directly to retroactive six-jurisdiction re-ingest in first week of Window One; begin L-29 through L-32 P3 build |
+| S.A.B.E.R. | Connection 14 memorandum COMPLETE Dec 18 (B-17 CLOSED); D8 publication and expert witness readiness unblocked; defer M2 to Q2 2027 if bandwidth warrants |
 | A.R.C.A.D.E. | Continue Tier 1 maturation at current cadence; no acceleration needed; npm security PR as quick housekeeping item |
 | Model Stack | Run live traces via Ollama + odia-v4 with new citation repair layer as first P1 post-Window-One opening item; if 7/7 live traces confirm, odia-v5 training window becomes optional rather than required |
 
@@ -89,7 +89,7 @@ Platform aggregate risk: LOW to MODERATE. The two MODERATE tracks (C.O.N.T.R.A. 
 
 **Legislation 26-1576 presents a parallel-pipeline opportunity.** The Axon plus Mark43 combined award (Dec 3) provides fresh D9 Surveillance-Industrial Chain substrate and a parallel CPRA pipeline through the Fresno respondent that runs independent of the Visalia / Tulare substrate. If the Fresno CPRA response develops rich material in Q1 2027, V4.2 refinement can integrate the Fresno substrate as corroborating pattern evidence for the Visalia / Tulare Monell allegations.
 
-**Two naming reconciliations to lock in V4.1 cycle:** L-27 is named "SB 1421 Disclosure Pattern" and L-28 is "Contract Award Anomaly" per the Dec 17 dispatcher state. Prior project artifacts carried L-27 as "Consent Calendar Burial" and L-28 as "Vendor Substitution Pattern" (Foothold Wave 1). Reconcile the naming in V4.1 so the Memorandum cites the actual deployed detector family names. Separately: L-7, L-8, L-9 counted in the 15-wired total but show "Pending" test status; confirm dispatcher state matches test state, or clarify the dispatcher holds stub entries pending implementation.
+**Naming reconciliations completed Dec 18:** L-27 is now "SB 1421 Disclosure Pattern" and L-28 is "Vendor Substitution Anomaly" in both the dispatcher (`detector_tools.py`) and detector source files (commit 685aaf2). Prior Foothold Wave 1 names ("Consent Calendar Burial" / "Vendor Substitution Pattern") are retired. V4.1 Memorandum can cite correct deployed names without further reconciliation. L-7, L-8, L-9 confirmed Active in DETECTOR_TOOLS lines 427-429; dispatcher holds live entries, not stubs. Dec 17 roadmap "Pending" status was stale. No dispatcher reconciliation needed.
 
 ---
 
@@ -119,6 +119,12 @@ Ordered by commit/completion date.
 | Dec 17 | CNSA 2.0 Jan 1, 2027 gate CLEARED (0.18% system overhead, <=2% target) | SABER | 59d14d1 |
 | Dec 17 | CPRA 26-1576 letter drafted + pre-dispatch checklist -- ready Dec 20 | CPRA | P0.B |
 | Dec 17 | Corpus: 84,943 docs / 282,051 anomalies (Dec 17 EOD) | Corpus | verified |
+| Dec 18 | L-27 renamed SB 1421 Disclosure Pattern; L-28 renamed Vendor Substitution Anomaly | Detector | 685aaf2 |
+| Dec 18 | P2.A: chain-of-custody fields (_flatten_findings + /matter/ endpoint) | ODIA Core | 685aaf2 |
+| Dec 18 | P2.B: Connection 14 Audit Methodology Memorandum operative (docs/methodology/) | S.A.B.E.R. | 685aaf2 |
+| Dec 18 | P2.C: upload.py _update() race condition guarded | ODIA Core | 685aaf2 |
+| Dec 18 | L-7/L-8/L-9 confirmed Active in DETECTOR_TOOLS (were showing Pending in roadmap) | Detector | verified |
+| Dec 18 | B-17 COMPLETE: D-05 done Dec 17 + Connection 14 landed Dec 18 | Checkpoint | B-17 |
 
 ---
 
@@ -134,7 +140,7 @@ Concrete milestones per track across three checkpoints: January 15, 2027 (30-day
 
 **odia_legal:** Retroactive six-jurisdiction re-ingest complete (visalia, visalia-pd, tulare, tulare-county, tcpd, tcda; approximately 14,000-plus documents receive L-11 through L-28 findings). L-7 Regulatory Authority detector build in progress.
 
-**S.A.B.E.R.:** Connection 14 Audit Methodology Memorandum status locked (either confirmation of landing or drafted to scholarly-reference quality). Phase 2 M2 SLH-DSA third leg staging opportunistic kickoff.
+**S.A.B.E.R.:** Connection 14 Audit Methodology Memorandum COMPLETE Dec 18 (ahead of Jan 15 target). Phase 2 M2 SLH-DSA third leg staging opportunistic kickoff.
 
 **A.R.C.A.D.E.:** npm security PR merged (frontend plus desktop audit fix). Remaining garak probe sets analyzed.
 
@@ -227,18 +233,22 @@ Section 1983 complaint filed in E.D. Cal. Fresno Division. Both scholarly articl
 - RAIA v0 citation repair layer (_repair_citations, difflib fuzzy, 0.85 threshold)
 - Legislation 26-1576 corpus cross-referenced (Axon + Mark43 combined award)
 
+**Completed Dec 18**
+
+- Matter-level chain-of-custody fields (matter_id, source_filename, legistar_file_num) in _flatten_findings -- P2.A DONE
+- /matter/<matter_id> API endpoint live (in-memory + DB fallback) -- P2.A DONE
+- upload.py _update() race condition guard (if job_id in _JOBS) -- P2.C DONE
+
 **Nearing Completion**
 
-- Matter-level chain-of-custody schema (matter_id, source_filename, legistar_file_num) -- P2.A next
-- /matter/<matter_id> API endpoint + frontend panel -- P2.A next
-- upload.py race condition fix (if job_id in _JOBS guard) -- P2.C, 15-min fix
+- /matter/<matter_id> frontend panel (API live; frontend wiring pending)
 - CPRA-06 through CPRA-14 batch dispatch (nine jurisdictions; letters drafted; operator sequential dispatch through December into January)
 - Fresno Metropolitan MAS V4.0 draft (Opus pass scheduled for Jan 1 through Jan 15 window)
 
 **Required to Complete**
 
-- P2.A: Chain-of-custody schema extension (Finding dict + DB migration + API endpoint + frontend panel)
-- P2.C: upload.py KeyError race condition guard
+- /matter/<matter_id> frontend panel (P2.A residual: UI wiring)
+- DB migration for matter_id/source_filename/legistar_file_num columns (P2.A residual)
 - Fresno Metropolitan MAS V4.0 full integrated synthesis (City V2.0 + County V4.0 + FPD V4.0)
 - 7/7 live trace confirmation for RAIA v0 citation repair (requires Ollama + odia-v4 running)
 - Multi-index RAG routing (ace_collection, jim_collection via corpus_filter)
@@ -330,6 +340,7 @@ Section 1983 complaint filed in E.D. Cal. Fresno Division. Both scholarly articl
 - Counter-Archive + Euodia-Syntyche framework integrated
 - Guardian Group threshold-cryptography preprint (~12,123 words, 57 refs)
 - Connection 14 audit methodology memorandum scoped (D-build)
+- **Connection 14 Audit Methodology Memorandum COMPLETE (Dec 18)**: docs/methodology/connection_14_audit_methodology.md -- operative; B-17 CLOSED; D8 + expert witness pathways unblocked
 - **Phase 2 M1 COMPLETE (Dec 17)**: ML-DSA-87 (NIST FIPS 204 Level 5) + Ed25519 hybrid
   - Algorithm label: ed25519+ml-dsa-87
   - Sign: 0.756ms/op | Verify: 0.322ms/op
@@ -341,11 +352,8 @@ Section 1983 complaint filed in E.D. Cal. Fresno Division. Both scholarly articl
 **Nearing Completion**
 
 - Phase 2 M2 (SLH-DSA third leg) -- opportunistic Q1 2027; infrastructure ready
-- Connection 14 audit methodology memorandum status check (B-17 Dec 5 deadline; verify file path if landed; immediate drafting priority if not)
 
 **Remaining Phases**
-
-- Connection 14 audit methodology memorandum (pre-filing gate -- docs/methodology/)
 - Phase 2 M2: liboqs SLH-DSA third leg (Q1 2027, opportunistic)
 - Phase 3: YubiHSM 2 hardware key custody
 - Phase 4: Cal Codes / US Code / CFR corpus loaders
@@ -396,10 +404,10 @@ Section 1983 complaint filed in E.D. Cal. Fresno Division. Both scholarly articl
 | L-12 Litigation Response | Element 2 (civil rights lawsuits) | pass | COMPLETE + wired |
 | L-13 Post-Admission Non-Action | Element 3 (litigation discovery) | pass | COMPLETE + wired |
 | L-27 SB 1421 Disclosure Pattern | -- | pass | WIRED Dec 8 |
-| L-28 Contract Award Anomaly | -- | pass | WIRED Dec 8 |
-| L-7 Regulatory Authority | -- | -- | Pending |
-| L-8 Case Law Currency | -- | -- | Pending |
-| L-9 Full Pipeline Integration | -- | -- | Pending |
+| L-28 Vendor Substitution Anomaly | -- | pass | WIRED Dec 8; renamed Dec 18 |
+| L-7 Regulatory Authority | -- | -- | Active + wired (confirmed Dec 18) |
+| L-8 Case Law Currency | -- | -- | Active + wired (confirmed Dec 18) |
+| L-9 Statute Citation Auditor | -- | -- | Active + wired (confirmed Dec 18) |
 | L-29 Policy Posting Deficiency | Civil Code 1798.90.52(a) | -- | P3 Q1 2027 |
 | L-30 Retention Overrun | Civil Code 1798.90.52(b) | -- | P3 Q1 2027 |
 | L-31 Hotlist Debt Collection | Ferguson-pattern | -- | P3 Q1 2027 |
@@ -408,13 +416,11 @@ Section 1983 complaint filed in E.D. Cal. Fresno Division. Both scholarly articl
 **Nearing Completion**
 
 - Retroactive six-jurisdiction re-ingest against 15-detector corpus (Window One execution; visalia, visalia-pd, tulare, tulare-county, tcpd, tcda; approximately 14,000-plus documents receive L-11 through L-28 findings)
-- L-7 Regulatory Authority detector build (Q1 2027 target)
 
 **Required to Complete (through Sunshine Dragnet)**
 
-- L-7 Regulatory Authority detector
-- L-8 Case Law Currency detector (CourtListener pipeline)
-- L-9 full pipeline integration (CalCitation keys)
+- Test suite entries for L-7, L-8, L-9 (detector files and dispatcher active; formal test count shows "--"; coverage parity pass needed)
+- L-9 CalCitation full integration (statute citation key round-trip validation)
 - L-29 through L-32 (P3 Q1 2027)
 - D-02 SB 524 citation audit (l11+ requires verified citations)
 - Retroactive six-jurisdiction re-ingest against 15-detector corpus (P3)
@@ -500,11 +506,11 @@ Load-bearing dependencies and their resolution paths through the April 29, 2027 
 
 | Blocker | What It Blocks | Resolution Path | Target Resolution |
 |---|---|---|---|
-| Connection 14 Audit Methodology Memorandum status | D8 scholarly publication submission, expert witness testimony engagement | Status check against B-17 Dec 5 deadline; drafting at scholarly-reference quality if not landed | Dec 31, 2026 |
+| ~~Connection 14 Audit Methodology Memorandum~~ | ~~D8 scholarly publication, expert witness~~ | RESOLVED Dec 18 -- docs/methodology/connection_14_audit_methodology.md operative | DONE |
 | Live trace confirmation for RAIA v0 citation repair | V4.1 refinement cycle authority; D8 publication; odia-v5 training decision | Run live traces via Ollama + odia-v4 with new _repair_citations layer; verify 7/7 against canonical query set | Jan 15, 2027 |
 | Retroactive six-jurisdiction re-ingest | Full L-11 through L-28 substrate on complaint-relevant docs (~14,000+) | Window One scraping execution; monitor rate-limit backoff; verify finding delta against baseline | Jan 15, 2027 |
-| L-7, L-8, L-9 pending | odia_legal full pipeline coverage; CalCitation keys for L-9 | Build plus B-16 review per detector; sequential completion | Feb 15, 2027 |
-| Chain-of-custody schema (P2.A) | File-level matter view for complaint exhibit infrastructure; multi-document provenance tracking | Finding dict extension; DB migration; /matter/<matter_id> API; frontend panel | Dec 31, 2026 |
+| ~~L-7, L-8, L-9 pending~~ | ~~odia_legal full pipeline coverage~~ | RESOLVED Dec 18 -- confirmed Active in DETECTOR_TOOLS lines 427-429 | DONE |
+| Chain-of-custody schema (P2.A) | File-level matter view for complaint exhibit infrastructure; multi-document provenance tracking | Finding dict + /matter/ endpoint COMPLETE Dec 18; DB migration + frontend panel residual | Jan 15, 2027 (residual) |
 | Section 1281.96 pipeline (0 rows) | odia-v2 Types 7-10 training; C.O.N.T.R.A. CASI v1.1 ceiling | AAA Consumer + JAMS case statistics ingest; table population | Feb 15, 2027 |
 | D9 C.O.N.T.R.A. Surveillance-Industrial Chain Spec (80-120 pp) | odia-v2 Types 7-10 integration substrate; Leong political-economy operationalization | Spec writing against D9 node substrate (Legislation 26-1576 now populated) | Mar 15, 2027 |
 | NAVSEA FOIA (Connection 6) | odia-v2 Type 8 training | FOIA request execution + response processing | Q1-Q2 2027 (external) |
@@ -512,14 +518,16 @@ Load-bearing dependencies and their resolution paths through the April 29, 2027 
 | DLA Land and Maritime QPL (Connection 7) | odia-v2 Type 10 training | Request + QPL review | Q1-Q2 2027 (external) |
 | Sourcewell contract number verification | CPRA 26-1576 dispatch accuracy; D9 node substrate integrity | Operator verification before Dec 20 dispatch; letter restructured to request number in response | Dec 19, 2026 |
 | Fresno Legistar non-functional since Dec 7 | Fresno full corpus rebuild; City of Fresno live ingest | Weekly probe through Q1 2027; trigger rebuild on recovery | Q1 2027 (external) |
-| upload.py race condition (P2.C) | Test suite warning only; no active production impact | Add `if job_id in _JOBS:` guard before final error status write | Dec 31, 2026 |
-| L-27/L-28 naming reconciliation | V4.1 citation accuracy; prior-doc consistency | Confirm dispatcher names match Memorandum citations; update one or the other in V4.1 cycle | Late Jan 2027 |
+| ~~upload.py race condition (P2.C)~~ | ~~Test suite warning only~~ | RESOLVED Dec 18 -- if job_id in _JOBS guard applied | DONE |
+| ~~L-27/L-28 naming reconciliation~~ | ~~V4.1 citation accuracy~~ | RESOLVED Dec 18 -- dispatcher + source files updated (commit 685aaf2) | DONE |
 
-### Critical Blocker Summary
+### Critical Blocker Summary (Dec 18 updated)
 
-Of the 14 blockers listed, five are pre-filing-critical (impact April 29 filing if unresolved): Connection 14 memorandum, live trace confirmation, retroactive re-ingest, L-7/L-8/L-9 build, chain-of-custody schema. All five have resolution target dates inside the Jan 15 to Feb 15 window, preserving the V4.1 refinement cycle in late January and the scholarly submission window in March.
+Of the original 14 blockers, five were pre-filing-critical. As of Dec 18, three are resolved in a 24-hour window: Connection 14 memorandum (DONE), chain-of-custody schema core (DONE), L-7/L-8/L-9 build (CONFIRMED ACTIVE). **Two pre-filing-critical blockers remain**: live trace confirmation (target Jan 15) and retroactive six-jurisdiction re-ingest (target Jan 15).
 
-Of the remaining nine, four are post-filing-acceptable (Section 1281.96 pipeline, D9 Spec, three FOIA requests, Fresno Legistar recovery) and five are housekeeping (Sourcewell verification, upload.py race, L-27/L-28 naming). None of the post-filing-acceptable blockers impact April 29 filing viability.
+Three housekeeping blockers also resolved Dec 18: upload.py race (DONE), L-27/L-28 naming (DONE), chain-of-custody frontend panel + DB migration now classified as residual Jan 15 work rather than a separate blocker.
+
+Of the remaining active blockers, four are post-filing-acceptable (Section 1281.96 pipeline, D9 Spec, three FOIA requests, Fresno Legistar recovery) and one operational item (Sourcewell verification, Dec 19). None impact April 29 filing viability.
 
 ---
 
@@ -529,9 +537,9 @@ Of the remaining nine, four are post-filing-acceptable (Section 1281.96 pipeline
 
 | Item | Description | Effort |
 |---|---|---|
-| P2.A | Chain-of-custody schema extension: matter_id + source_filename + legistar_file_num in Finding dict; DB migration; /matter/<matter_id> API endpoint; frontend panel | Medium (half-day) |
-| P2.B | Connection 14 Audit Methodology Memorandum status check (B-17 Dec 5 deadline -- verify if landed; scope: docs/methodology/) | Research (1 hour) |
-| P2.C | upload.py race condition fix: add `if job_id in _JOBS:` guard before final error status write (PytestUnhandledThreadExceptionWarning) | Quick fix (15 min) |
+| P2.A | Chain-of-custody schema extension: matter_id + source_filename + legistar_file_num in Finding dict; /matter/<matter_id> API endpoint | COMPLETE Dec 18 (commit 685aaf2); residual: DB migration + frontend panel (Jan 15) |
+| P2.B | Connection 14 Audit Methodology Memorandum (docs/methodology/) | COMPLETE Dec 18 (commit 685aaf2); B-17 CLOSED |
+| P2.C | upload.py race condition fix: `if job_id in _JOBS:` guard | COMPLETE Dec 18 (commit 685aaf2) |
 
 ### P3 (Q1 2027)
 
@@ -558,7 +566,7 @@ Of the remaining nine, four are post-filing-acceptable (Section 1281.96 pipeline
 | B-14 | B-14 harness re-run post odia-v4 | COMPLETE 7/7 (Dec 8) |
 | B-15 | Operator reviews 60-80 preference pairs before Vast.ai | COMPLETE (70 pairs approved) |
 | B-16 | Operator reviews L-11/12/13 rule lists | COMPLETE (all three wired) |
-| B-17 | D-05 corpus verified, D-02 citation audit, Connection 14 memo | PARTIAL -- D-05 DONE Dec 17 (84,943 verified); Connection 14 memo pending |
+| B-17 | D-05 corpus verified, D-02 citation audit, Connection 14 memo | COMPLETE -- D-05 DONE Dec 17 (84,943 verified); Connection 14 memo LANDED Dec 18 |
 | B-18 | odia-v4 authorized as production default | COMPLETE Dec 8 |
 
 ---
@@ -571,7 +579,7 @@ Of the remaining nine, four are post-filing-acceptable (Section 1281.96 pipeline
 | D5 | Corpus Verification | Authoritative SQL query | COMPLETE Dec 17 | 84,943 docs / 282,051 findings verified |
 | D6 | Doctrinal Analysis Report | Harmon / Civil Rights Deserts / Leong 1981/82 / Smith | Dec 2026 | Scoped |
 | D7 | Comparative Analysis Report | Rankin/Hinds County (MS), CO/NM reform jurisdictions | Jan 2027 | Scoped |
-| D8 | Scholarly Publication | Connection 15 within Civil Rights Desert framework | Feb-Mar 2027 submission | Substrate ready; Connection 14 gates D8 |
+| D8 | Scholarly Publication | Connection 15 within Civil Rights Desert framework | Feb-Mar 2027 submission | Connection 14 COMPLETE Dec 18; D8 drafting unblocked |
 | D9 | C.O.N.T.R.A. Surveillance-Industrial Chain Spec | Leong Racial Capitalism + Identity Capitalists; 80-120 pp | Dec 2026 | Substrate populated; spec in build |
 | D10 V4.0 | Section 1983 Litigation Theory Memorandum | 21 Parts complete; V4.1 pending L-29/30/31/32 | V4.1 Jan 2027 | V4.0 complete; V4.1 on Q1 2027 detector integration |
 
